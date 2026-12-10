@@ -239,6 +239,17 @@
   .final{background:linear-gradient(135deg,rgba(10,31,68,.9),rgba(22,51,107,.88))}
   footer{background:rgba(6,20,46,.93)}
   @media (prefers-reduced-motion:reduce){.bg-fx .blob{animation:none}}
+
+  /* ═══ CTA shine: a light streak sweeps across every button ═══ */
+  .btn{position:relative;overflow:hidden;isolation:isolate}
+  .btn::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;z-index:1;pointer-events:none;
+    background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.55) 50%,transparent 100%);
+    transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+  .final .btn::after{background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.75) 50%,transparent 100%)}
+  .btn:hover::after{animation-duration:1.1s}
+  .btn:disabled::after{animation:none;opacity:0}
+  @keyframes shine{0%{left:-75%}45%,100%{left:130%}}
+  @media (prefers-reduced-motion:reduce){.btn::after{animation:none;opacity:0}}
 </style>
 </head>
 <body>
