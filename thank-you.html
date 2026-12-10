@@ -8,336 +8,419 @@
   gtag('js', new Date());
 </script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎉 Paid Seat Confirmed — REWIRE Masterclass</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Outfit:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1f44">
+<title>Your Seat Is Confirmed | Mind Rewiring Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
---bg:#030304;--s1:#0a0a0f;--s2:#0f0f16;--s3:#161622;--s4:#20202f;
---accent:#F0952E;--accent2:#FFB13C;--accent-d:#C6741E;--accent-g:rgba(240,149,46,.1);
---glow:rgba(240,149,46,.6);
---text:#FFFFFF;--t2:#C9C9D6;--t3:#8A8AA6;--t4:#565676;
---green:#25D366;--green-dark:#1DA851;--green-bg:rgba(37,211,102,.08);--green-b:rgba(37,211,102,.2);
---blue:#4285F4;--red:#F2564B;
---r:10px;--rs:6px;
-}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t2);line-height:1.7;-webkit-font-smoothing:antialiased;position:relative}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(240,149,46,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(240,149,46,.025) 1px,transparent 1px);background-size:64px 64px;pointer-events:none;z-index:0;mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,#000 0%,transparent 70%)}
-h1,h2,h3,h4{font-family:'Oswald',sans-serif;color:var(--text);line-height:1.1;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
-.w{max-width:660px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
-.a{color:var(--accent)}.a2{color:var(--accent2)}
-.fade{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}.fade.v{opacity:1;transform:none}
+  /* Same palette as the home page */
+  :root{
+    --maroon:#a12945;--maroon-d:#7f1d35;--navy:#0a1f44;--navy2:#132c5c;--brown:#836147;
+    --cream:#fbf6f1;--card:#fff;--line:#ecdfd6;--tx:#1e1e1e;--tx2:#55505a;
+    --gold:#ffd601;--gold2:#ffe56b;--wa:#25d366;--wa-d:#1aa952;
+    --radius:20px;--shadow:0 14px 40px rgba(10,31,68,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Mukta","Poppins",system-ui,sans-serif;color:var(--tx);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .label{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);margin-bottom:10px}
+  .h2{color:var(--navy);font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:6px}
+  .h2 em{font-style:normal;color:var(--maroon)}
 
-/* ══════════════════════════════════════
-   CONFIRMATION HERO
-   ══════════════════════════════════════ */
-.conf-hero{text-align:center;padding:64px 0 44px;position:relative;z-index:1}
-.conf-hero::before{content:'';position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:560px;height:560px;max-width:120vw;background:radial-gradient(circle,rgba(240,149,46,.12) 0%,transparent 65%);pointer-events:none;z-index:0}
+  /* ═══ HERO (navy, celebratory) ═══ */
+  .hero{position:relative;overflow:hidden;background:
+      radial-gradient(700px 380px at 50% -5%,rgba(255,214,1,.18),transparent 60%),
+      radial-gradient(500px 300px at 90% 110%,rgba(161,41,69,.45),transparent 70%),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);
+    color:#fff;text-align:center;padding:56px 0 120px}
+  .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .confetti i{position:absolute;top:-14px;width:8px;height:14px;border-radius:2px;opacity:.9;animation:fall linear forwards}
+  @keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--r));opacity:0}}
+  .badge{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;position:relative;display:grid;place-items:center;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 0 0 10px rgba(255,214,1,.12),0 18px 40px rgba(0,0,0,.35);animation:pop .55s cubic-bezier(.2,1.5,.4,1) both}
+  .badge svg{width:46px;height:46px;stroke:var(--navy);fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .4s ease-out forwards}
+  .badge::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,214,1,.5);animation:ring 1.8s .6s ease-out infinite}
+  @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(1.45);opacity:0}}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:14px}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.25)}
+  .hero h1{font-size:clamp(32px,6.4vw,50px);line-height:1.15;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero .lead{color:rgba(255,255,255,.82);font-size:17.5px;margin:12px auto 0;max-width:520px}
+  .pid{font-size:13px;color:rgba(255,255,255,.65);margin-top:14px;overflow-wrap:anywhere}
+  .pid b{color:#fff}
 
-/* Animated checkmark */
-.check-circle{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent-d));margin:0 auto 26px;display:flex;align-items:center;justify-content:center;animation:popIn .5s cubic-bezier(.175,.885,.32,1.275) .2s both;box-shadow:0 8px 40px rgba(240,149,46,.45),0 0 0 8px rgba(240,149,46,.06);position:relative;z-index:1}
-@keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
-.check-circle svg{width:44px;height:44px;animation:drawCheck .4s ease .6s both}
-@keyframes drawCheck{0%{stroke-dashoffset:30}100%{stroke-dashoffset:0}}
-.check-circle svg path{stroke:#140a02;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:0}
+  /* ═══ PROGRESS TRACKER ═══ */
+  .progress{position:relative;margin:-84px auto 0;max-width:680px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:22px 22px 20px;z-index:2}
+  .ptitle{font-size:14px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;margin-bottom:12px}
+  .ptitle span{color:var(--maroon)}
+  .bar{height:8px;border-radius:999px;background:#f1e8e1;overflow:hidden;margin-bottom:16px}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--maroon),var(--gold));transition:width 1.2s .6s cubic-bezier(.2,.8,.2,1)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .st{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--navy);line-height:1.25}
+  .st .c{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff}
+  .st .c svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .st.todo .c{background:#fff;border:2px dashed var(--wa);color:var(--wa-d);font-weight:800;font-size:14px;animation:pulse 1.6s ease-in-out infinite}
+  .st.todo{color:var(--wa-d)}
+  @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(37,211,102,.18)}}
 
-.conf-hero h1{font-family:'Anton',sans-serif;font-size:40px;margin-bottom:14px;font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:1.04;position:relative;z-index:1}
-.conf-hero .conf-sub{font-size:16px;color:var(--t2);max-width:460px;margin:0 auto;position:relative;z-index:1}
-.conf-hero .conf-sub b{color:var(--accent2)}
-.hero-wa{max-width:420px;margin:26px auto 0;position:relative;z-index:1;animation:waPulse 2.4s ease-in-out infinite}
-@keyframes waPulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.4),0 0 44px rgba(37,211,102,.18)}50%{box-shadow:0 6px 28px rgba(37,211,102,.55),0 0 64px rgba(37,211,102,.35)}}
-.wa-hero-note{font-size:13px;color:var(--t3);margin:12px auto 0;max-width:400px;line-height:1.5;position:relative;z-index:1}
-.wa-hero-note b{color:var(--accent2)}
+  section{padding:30px 0}
 
-/* ══════════════════════════════════════
-   EVENT DETAILS CARD
-   ══════════════════════════════════════ */
-.event-card{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid rgba(240,149,46,.18);border-radius:var(--r);padding:26px;margin:34px auto 40px;max-width:440px;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 60px rgba(240,149,46,.05)}
-.event-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent-d),var(--accent2),var(--accent-d));box-shadow:0 0 20px var(--glow)}
-.event-card .ec-label{font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:18px}
-.ec-row{display:flex;gap:12px;align-items:center;padding:9px 0;font-size:14px;color:var(--t2);border-bottom:1px solid rgba(255,255,255,.04)}
-.ec-row:last-child{border-bottom:none}
-.ec-row .ec-icon{font-size:18px;flex-shrink:0;width:28px;text-align:center}
-.ec-row strong{color:var(--text)}
-.ec-note{margin-top:14px;font-size:12px;color:var(--t3);text-align:center;font-style:italic}
+  /* ═══ WHATSAPP (the key action) ═══ */
+  .wa-card{position:relative;background:linear-gradient(160deg,#effcf3,#fff 60%);border:2px solid var(--wa);border-radius:24px;padding:28px 24px;box-shadow:0 16px 40px rgba(37,211,102,.16);overflow:hidden}
+  .wa-card .ribbon{position:absolute;top:16px;right:-38px;transform:rotate(35deg);background:var(--gold);color:var(--navy);font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 44px;text-transform:uppercase}
+  .wa-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+  .wa-ic{flex:0 0 54px;height:54px;border-radius:16px;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 18px rgba(37,211,102,.35)}
+  .wa-ic svg{width:30px;height:30px;fill:#fff}
+  .wa-card h2{color:var(--navy);font-size:22px;line-height:1.25}
+  .wa-card p{color:var(--tx2);font-size:15.5px}
+  .perks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:14px 0 4px}
+  .perks li{display:flex;gap:8px;align-items:center;font-size:14.5px;font-weight:600;color:var(--navy)}
+  .perks svg{flex:0 0 18px;width:18px;height:18px;stroke:var(--wa-d);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-decoration:none;font-family:inherit;font-weight:700;font-size:17.5px;padding:17px 22px;border-radius:999px;margin-top:18px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:22px;height:22px;flex:0 0 22px;fill:currentColor}
+  .btn-wa{background:linear-gradient(180deg,var(--wa),var(--wa-d));color:#fff;box-shadow:0 12px 26px rgba(37,211,102,.38)}
+  .btn-wa .arr{transition:transform .2s}
+  .btn-wa:hover .arr{transform:translateX(4px)}
+  .wa-note{text-align:center;font-size:13px;color:var(--tx2);margin-top:10px}
 
-/* Screenshot hint */
-.ss-hint{text-align:center;margin:-20px auto 36px;font-size:12px;color:var(--t4)}
-.ss-hint span{background:var(--s3);padding:5px 14px;border-radius:100px;font-size:11px;border:1px solid rgba(240,149,46,.1)}
+  /* ═══ E-TICKET ═══ */
+  .ticket{display:grid;grid-template-columns:1fr 150px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+  .t-main{padding:24px 24px 22px;border-right:2px dashed var(--line);position:relative}
+  .t-main::before,.t-main::after{content:"";position:absolute;right:-13px;width:24px;height:24px;border-radius:50%;background:var(--cream)}
+  .t-main::before{top:-12px}.t-main::after{bottom:-12px}
+  .t-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+  .t-brand{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brown)}
+  .t-live{display:inline-flex;align-items:center;gap:6px;background:#fde8ec;color:var(--maroon);font-size:12px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:999px}
+  .t-live i{width:7px;height:7px;border-radius:50%;background:var(--maroon);animation:blink 1.2s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .t-title{color:var(--navy);font-size:22px;font-weight:800;line-height:1.2}
+  .t-sub{color:var(--tx2);font-size:14.5px;margin-bottom:16px}
+  .t-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+  .t-grid small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brown);font-weight:700}
+  .t-grid b{display:block;color:var(--navy);font-size:15.5px;line-height:1.3}
+  .t-grid span{font-size:12.5px;color:var(--tx2)}
+  .t-stub{background:linear-gradient(180deg,var(--maroon),var(--maroon-d));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 10px;gap:6px}
+  .t-stub .adm{font-size:11px;letter-spacing:.2em;font-weight:700;opacity:.85}
+  .t-stub .one{font-size:30px;font-weight:800;line-height:1}
+  .t-stub .paid{background:var(--gold);color:var(--navy);font-weight:800;font-size:13px;border-radius:999px;padding:3px 12px;margin-top:6px}
+  .t-stub .bars{display:flex;gap:2px;height:30px;margin-top:10px;opacity:.75}
+  .t-stub .bars i{display:block;background:#fff;width:2px}.t-stub .bars i:nth-child(3n){width:4px}.t-stub .bars i:nth-child(4n){width:1px}
+  .shot{text-align:center;font-size:13px;color:var(--tx2);margin-top:10px}
 
-/* ══════════════════════════════════════
-   3-STEP COMMITMENT SECTION
-   ══════════════════════════════════════ */
-.steps-section{padding:0 0 52px;text-align:center;position:relative;z-index:1}
-.steps-section h2{font-size:28px;margin-bottom:10px;text-transform:uppercase;letter-spacing:-.5px}
-.steps-section .steps-sub{font-size:14px;color:var(--t3);margin-bottom:34px}
+  /* ═══ CALENDAR ═══ */
+  .row-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px;display:flex;gap:18px;align-items:center}
+  .row-card .ic{flex:0 0 52px;height:52px;border-radius:14px;background:var(--navy);display:grid;place-items:center}
+  .row-card .ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2}
+  .row-card h3{color:var(--navy);font-size:18px;line-height:1.3}
+  .row-card p{color:var(--tx2);font-size:14.5px}
+  .cal{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .btn-sm{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--navy);background:var(--cream);border:1.5px solid var(--line);padding:10px 16px;border-radius:999px;transition:border-color .15s,transform .15s}
+  .btn-sm:hover{border-color:var(--navy);transform:translateY(-1px)}
 
-.step-card{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid rgba(255,255,255,.05);border-radius:var(--r);padding:30px 24px;margin-bottom:16px;text-align:left;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
-.step-card:hover{transform:translateY(-3px);border-color:rgba(240,149,46,.2)}
-.step-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent2),var(--accent-d));box-shadow:0 0 16px var(--glow)}
+  /* ═══ WHAT WE'LL COVER ═══ */
+  .cover{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .cv{background:var(--card);border-radius:18px;padding:20px 18px;border-top:4px solid var(--maroon);box-shadow:0 6px 18px rgba(10,31,68,.05)}
+  .cv .n{font-weight:800;color:rgba(161,41,69,.25);font-size:28px;line-height:1}
+  .cv h3{color:var(--navy);font-size:16.5px;line-height:1.35;margin:6px 0 4px}
+  .cv p{color:var(--tx2);font-size:14px}
 
-.step-header{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.step-num{width:40px;height:40px;background:var(--accent-g);border:1px solid rgba(240,149,46,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;font-size:18px;font-weight:400;color:var(--accent2);flex-shrink:0;box-shadow:0 0 20px rgba(240,149,46,.12)}
-.step-title{font-family:'Outfit',sans-serif;font-size:17px;font-weight:800;color:var(--text)}
-.step-tag{font-size:10px;background:var(--red);color:#fff;padding:3px 9px;border-radius:100px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-left:8px;animation:blink 2s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
-.step-desc{font-size:14px;color:var(--t2);margin-bottom:18px;line-height:1.6}
+  /* ═══ COACH ═══ */
+  .coach{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;background:var(--navy);color:#fff;border-radius:24px;padding:22px;overflow:hidden;position:relative}
+  .coach::after{content:"“";position:absolute;right:18px;top:-24px;font-size:160px;line-height:1;color:rgba(255,214,1,.12);font-family:Georgia,serif}
+  .coach img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--gold)}
+  .coach q{display:block;font-size:20px;font-weight:700;line-height:1.35;quotes:none}
+  .coach .who{margin-top:8px;font-size:14px;color:rgba(255,255,255,.75)}
+  .coach .who b{color:var(--gold)}
 
-/* WhatsApp button */
-.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--green);color:#fff;font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.5px;text-transform:uppercase;font-size:17px;padding:18px 28px;border-radius:var(--r);text-decoration:none;border:none;cursor:pointer;transition:all .3s;width:100%;box-shadow:0 6px 24px rgba(37,211,102,.4),0 0 44px rgba(37,211,102,.18)}
-.wa-btn:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 10px 32px rgba(37,211,102,.45)}
-.wa-btn svg{width:22px;height:22px;fill:#fff}
+  /* ═══ CHECKLIST ═══ */
+  .check{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .ck{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .ck .e{flex:0 0 40px;height:40px;border-radius:12px;background:var(--cream);display:grid;place-items:center;font-size:20px}
+  .ck b{display:block;color:var(--navy);font-size:15.5px;line-height:1.3}
+  .ck span{color:var(--tx2);font-size:14px}
 
-/* Calendar buttons */
-.cal-btns{display:flex;gap:12px}
-.cal-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 16px;border-radius:var(--rs);font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;text-decoration:none;transition:all .3s;cursor:pointer;border:none}
-.cal-btn:hover{transform:translateY(-2px)}
-.cal-google{background:rgba(66,133,244,.12);border:1px solid rgba(66,133,244,.25);color:var(--blue)}
-.cal-google:hover{background:rgba(66,133,244,.2)}
-.cal-apple{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--text)}
-.cal-apple:hover{background:rgba(255,255,255,.1)}
+  /* ═══ SHARE ═══ */
+  .share{text-align:center;background:linear-gradient(135deg,#fff,#fff7e0);border:1px dashed #e8cf73;border-radius:22px;padding:26px 22px}
+  .share p{color:var(--tx2);max-width:480px;margin:4px auto 0}
+  .btn-share{display:inline-flex;align-items:center;gap:10px;margin-top:16px;text-decoration:none;font-weight:700;color:var(--navy);background:var(--gold);padding:13px 24px;border-radius:999px;box-shadow:0 8px 20px rgba(255,214,1,.35);transition:transform .15s}
+  .btn-share:hover{transform:translateY(-2px)}
+  .btn-share svg{width:20px;height:20px;fill:var(--navy)}
 
-/* ══════════════════════════════════════
-   ANTICIPATION / AGENDA TEASER
-   ══════════════════════════════════════ */
-.agenda{padding:0 0 52px;position:relative;z-index:1}
-.agenda-box{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid rgba(255,255,255,.05);border-radius:var(--r);padding:32px 26px}
-.agenda-box h3{font-size:20px;margin-bottom:22px;text-align:center;text-transform:uppercase;letter-spacing:-.5px}
-.ag-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.03);align-items:baseline}
-.ag-item:last-child{border-bottom:none}
-.ag-mark{color:var(--accent);font-size:16px;flex-shrink:0}
-.ag-text{font-size:14px;color:var(--t2);line-height:1.6}
-.ag-text strong{color:var(--text)}
-.ag-note{margin-top:18px;text-align:center;font-size:13px;color:var(--accent2);font-weight:600;font-family:'Outfit',sans-serif}
+  footer{text-align:center;color:var(--tx2);font-size:13px;padding:30px 20px 120px}
+  footer b{color:var(--navy)}
 
-/* ══════════════════════════════════════
-   SOCIAL PROOF / COUNTER
-   ══════════════════════════════════════ */
-.counter-strip{padding:36px 0;text-align:center;border-top:1px solid rgba(240,149,46,.1);border-bottom:1px solid rgba(240,149,46,.1);background:linear-gradient(180deg,var(--s2),var(--s1));position:relative;z-index:1}
-.counter-strip p{font-size:15px;color:var(--t2)}
-.counter-strip b{color:var(--accent2);font-size:24px;font-family:'Anton',sans-serif;font-weight:400;text-shadow:0 0 24px rgba(240,149,46,.35)}
-.counter-strip .cs-sub{font-size:13px;color:var(--t3);margin-top:6px}
+  /* ═══ STICKY WHATSAPP BAR (mobile) ═══ */
+  .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;transform:translateY(140%);transition:transform .35s}
+  .sticky.on{transform:none}
+  .sticky .btn{margin:0;box-shadow:0 14px 30px rgba(10,31,68,.28)}
 
-/* ══════════════════════════════════════
-   COUNTDOWN TO EVENT
-   ══════════════════════════════════════ */
-.cd-section{padding:44px 0 52px;text-align:center;position:relative;z-index:1}
-.cd-section .cd-label{font-size:12px;color:var(--t3);margin-bottom:14px;text-transform:uppercase;letter-spacing:3px;font-family:'Outfit',sans-serif;font-weight:700}
-.cd{display:flex;justify-content:center;gap:12px}
-.cd-box{background:linear-gradient(180deg,var(--s3),var(--s2));border:1px solid rgba(240,149,46,.2);border-radius:var(--rs);padding:16px 18px;min-width:74px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.4)}
-.cd-num{font-family:'Anton',sans-serif;font-size:34px;font-weight:400;color:var(--accent2);display:block;line-height:1;text-shadow:0 0 24px rgba(240,149,46,.4)}
-.cd-unit{font-size:10px;color:var(--t3);letter-spacing:2px;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s}
+  .rv.on{opacity:1;transform:none}
 
-/* ══════════════════════════════════════
-   FOOTER
-   ══════════════════════════════════════ */
-footer{padding:36px 0;text-align:center;position:relative;z-index:1}
-footer p{font-size:11px;color:var(--t4)}
-footer .fb{font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;color:var(--t3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
-
-/* ══════════════════════════════════════
-   RESPONSIVE
-   ══════════════════════════════════════ */
-@media(max-width:768px){
-  .conf-hero{padding:34px 0 28px}
-  .conf-hero h1{font-size:29px}
-  .check-circle{margin-bottom:18px}
-  .hero-wa{margin-top:20px}
-  .event-card{padding:22px}
-  .cal-btns{flex-direction:column;gap:10px}
-  .step-card{padding:24px 18px}
-  .cd-box{padding:12px 14px;min-width:62px}.cd-num{font-size:28px}
-  .check-circle{width:80px;height:80px}.check-circle svg{width:36px;height:36px}
-}
-@media(max-width:380px){
-  .w{padding:0 16px}
-  .conf-hero h1{font-size:25px}
-  .wa-btn{font-size:15px;padding:15px 20px}
-}
-@media(prefers-reduced-motion:reduce){
-  .fade{opacity:1;transform:none;transition:none}
-  .check-circle{animation:none}
-  .check-circle svg{animation:none}
-  @keyframes blink{0%,100%{opacity:1}}
-}
+  @media (min-width:760px){ .sticky{display:none} footer{padding-bottom:40px} }
+  @media (max-width:640px){
+    .steps{grid-template-columns:1fr;gap:12px}
+    .ticket{grid-template-columns:1fr}
+    .t-main{border-right:0;border-bottom:2px dashed var(--line)}
+    .t-main::before,.t-main::after{right:auto;top:auto;bottom:-13px}
+    .t-main::before{left:-12px}.t-main::after{right:-12px}
+    .t-stub{flex-direction:row;justify-content:space-between;padding:16px 22px}
+    .t-stub .bars{margin-top:0}
+    .cover,.check,.perks{grid-template-columns:1fr}
+    .coach{grid-template-columns:1fr;text-align:center}
+    .coach img{margin:0 auto}
+    .row-card{flex-direction:column;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}.badge svg{stroke-dashoffset:0}.bar i{width:67%}
+    .confetti{display:none}
+  }
 </style>
 </head>
 <body>
 
-<!-- ═══════════ CONFIRMATION HERO ═══════════ -->
-<div class="conf-hero">
-<div class="w">
-  <div class="check-circle">
-    <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <span class="pill"><span class="dot"></span>Payment Successful</span>
+    <h1>You’re In! Your Seat <br><em>Is Confirmed.</em></h1>
+    <p class="lead">Welcome to the <b>Mind Rewiring Masterclass</b> with Naveen Saharan. You took the step most people keep postponing.</p>
+    <p class="pid" id="pid" hidden></p>
   </div>
-  <h1 class="fade">🎉 Aapki Paid Seat Confirm Ho Gayi!</h1>
-  <p class="conf-sub fade">Aap officially <b>REWIRE: The Warrior Mindset Masterclass</b> ke liye registered ho. Payment verify ho chuki hai. Ab WhatsApp community join karein 👇</p>
-  <a href="https://chat.whatsapp.com/JUuRBx5uEmyGw9fZTtWezE" class="wa-btn hero-wa fade" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.243-1.217l-.257-.154-2.833.842.842-2.833-.154-.257A8 8 0 1112 20z"/></svg>
-    Join WhatsApp Community →
-  </a>
-  <p class="wa-hero-note fade"><b>Sabse zaroori step</b> — masterclass ka LIVE link, updates aur reminders sirf yahi milenge</p>
-</div>
-</div>
+</header>
 
-<!-- ═══════════ EVENT DETAILS CARD ═══════════ -->
-<div class="w">
-  <div class="event-card fade">
-    <div class="ec-label">Aapki Masterclass Details</div>
-    <div class="ec-row"><span class="ec-icon">📅</span><span><strong>Sunday, 13th December 2026</strong></span></div>
-    <div class="ec-row"><span class="ec-icon">⏰</span><span><strong>11:00 AM – 1:00 PM IST</strong></span></div>
-    <div class="ec-row"><span class="ec-icon">📍</span><span>Zoom Live <em style="color:var(--t3)">(link WhatsApp group mai aayega)</em></span></div>
-    <div class="ec-row"><span class="ec-icon">🎤</span><span>Naveen Saharan</span></div>
-    <div class="ec-row"><span class="ec-icon">💰</span><span><strong style="color:var(--accent2)">₹49 PAID ENTRY</strong></span></div>
-    <p class="ec-note">📸 Screenshot le lo — Sunday ko kaam aayega</p>
-  </div>
-  <p class="ss-hint"><span>↑ Save this for Sunday</span></p>
-</div>
-
-<!-- ═══════════ 3-STEP COMMITMENT ═══════════ -->
-<div class="steps-section">
-<div class="w">
-  <h2 class="fade">Ab Yeh 2 Cheezein Karo 👇</h2>
-  <p class="steps-sub fade">Taaki Sunday ko aap miss na karo aur fully prepared aao</p>
-
-  <!-- STEP 1: WhatsApp -->
-  <div class="step-card fade">
-    <div class="step-header">
-      <div class="step-num">1</div>
-      <span class="step-title">WhatsApp Community Join Karo</span>
-      <span class="step-tag">Sabse Important</span>
-    </div>
-    <p class="step-desc">Yeh sabse zaroori step hai. Meri WhatsApp Community join karo — <strong>masterclass ka LIVE link, webinar ki saari updates, reminders aur important announcements</strong> sab yahi bheje jaayenge. Agar yeh step miss kiya toh Sunday ko join link nahi milega.</p>
-    <a href="https://chat.whatsapp.com/JUuRBx5uEmyGw9fZTtWezE" class="wa-btn" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.243-1.217l-.257-.154-2.833.842.842-2.833-.154-.257A8 8 0 1112 20z"/></svg>
-      Join WhatsApp Community →
-    </a>
-  </div>
-
-  <!-- STEP 2: Calendar -->
-  <div class="step-card fade">
-    <div class="step-header">
-      <div class="step-num">2</div>
-      <span class="step-title">Calendar Mein Save Karo</span>
-    </div>
-    <p class="step-desc">Sunday 11 AM bhoolna mat — calendar mein add karo taaki phone apne aap remind kar de.</p>
-    <div class="cal-btns">
-      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=REWIRE%3A%20The%20Warrior%20Mindset%20Masterclass&amp;dates=20261213T053000Z%2F20261213T073000Z&amp;details=Live%20masterclass%20with%20Naveen%20Saharan.%20Zoom%20link%20WhatsApp%20community%20mein%20aayega.&amp;location=Zoom%20Live" target="_blank" class="cal-btn cal-google">
-        📅 Google Calendar
-      </a>
-      <a href="#" class="cal-btn cal-apple" id="ics-btn" download="warrior-mind-masterclass.ics">
-        🍎 Apple Calendar
-      </a>
+<!-- ═══ PROGRESS ═══ -->
+<div class="wrap">
+  <div class="progress rv">
+    <div class="ptitle">Your registration <span>2 of 3 done</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="steps">
+      <div class="st"><span class="c"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Seat booked</div>
+      <div class="st"><span class="c"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Payment done</div>
+      <div class="st todo"><span class="c">3</span>Join WhatsApp to get the link</div>
     </div>
   </div>
-
-
-</div>
 </div>
 
-<!-- ═══════════ AGENDA TEASER ═══════════ -->
-<div class="agenda">
-<div class="w">
-  <div class="agenda-box fade">
-    <h3>Masterclass Mein Kya Hoga? 🎯</h3>
-    <div class="ag-item">
-      <span class="ag-mark">✦</span>
-      <p class="ag-text"><strong>Kyun motivation fail hota hai</strong> — aur woh actual science kya hai jo koi nahi batata</p>
+<main>
+
+  <!-- ═══ WHATSAPP ═══ -->
+  <section id="whatsapp">
+    <div class="wrap">
+      <div class="wa-card rv">
+        <span class="ribbon">Must Do</span>
+        <div class="wa-head">
+          <div class="wa-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg></div>
+          <div>
+            <span class="label" style="margin-bottom:2px">Final Step</span>
+            <h2>Join the WhatsApp Community</h2>
+          </div>
+        </div>
+        <p>The <b>live Zoom link is shared only here.</b> Without joining, you may miss it on Sunday.</p>
+        <ul class="perks">
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Live Zoom link</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reminders before it starts</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Important updates</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Announcements from Naveen</li>
+        </ul>
+        <a class="btn btn-wa" href="https://chat.whatsapp.com/JUuRBx5uEmyGw9fZTtWezE" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          Join WhatsApp Community <span class="arr">→</span>
+        </a>
+        <p class="wa-note">Takes 5 seconds · Opens in WhatsApp</p>
+      </div>
     </div>
-    <div class="ag-item">
-      <span class="ag-mark">✦</span>
-      <p class="ag-text"><strong>Woh 3-Step Mind Rewiring System</strong> jo overthinking, procrastination aur inconsistency ka cycle todta hai</p>
-    </div>
-    <div class="ag-item">
-      <span class="ag-mark">✦</span>
-      <p class="ag-text"><strong>Ek action plan</strong> jo agle din subah se start hota hai — "someday" nahi</p>
-    </div>
-    <div class="ag-item">
-      <span class="ag-mark">✦</span>
-      <p class="ag-text"><strong>LIVE Q&A</strong> — apne sawaal directly Naveen se pooch sakte ho</p>
-    </div>
-    <p class="ag-note">🔴 Yeh sab LIVE hoga — real-time mein seekhoge aur apply karoge</p>
-  </div>
-</div>
-</div>
+  </section>
 
-<!-- ═══════════ SOCIAL PROOF ═══════════ -->
-<div class="counter-strip fade">
-<div class="w">
-  <p>Aapke saath <b>2,847+</b> aur log bhi register kar chuke hain</p>
-  <p class="cs-sub">Sunday ko ek powerful community ke saath seekhoge 🔥</p>
-</div>
-</div>
+  <!-- ═══ E-TICKET ═══ -->
+  <section style="padding-top:6px">
+    <div class="wrap">
+      <span class="label">Your Pass</span>
+      <div class="ticket rv">
+        <div class="t-main">
+          <div class="t-top"><span class="t-brand">The Warrior Mind</span><span class="t-live"><i></i>LIVE</span></div>
+          <div class="t-title">Mind Rewiring Masterclass</div>
+          <div class="t-sub">The 3-Step Mind Rewiring System · with Naveen Saharan</div>
+          <div class="t-grid">
+            <div><small>Date</small><b>Sun, 13 Dec 2026</b></div>
+            <div><small>Time</small><b>11:00 AM – 1:00 PM</b><span>IST</span></div>
+            <div><small>Platform</small><b>Zoom Live</b><span>Link on WhatsApp</span></div>
+            <div><small>Duration</small><b>2 Hours</b></div>
+          </div>
+        </div>
+        <div class="t-stub">
+          <div><div class="adm">ADMIT</div><div class="one">ONE</div></div>
+          <span class="paid">₹49 PAID</span>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <p class="shot">📸 Take a screenshot of your pass for Sunday</p>
+    </div>
+  </section>
 
-<!-- ═══════════ COUNTDOWN ═══════════ -->
-<div class="cd-section">
-<div class="w">
-  <div class="cd-label fade">Masterclass Shuru Hone Mein</div>
-  <div class="cd fade">
-    <div class="cd-box"><span class="cd-num" id="cd-d">00</span><span class="cd-unit">Din</span></div>
-    <div class="cd-box"><span class="cd-num" id="cd-h">00</span><span class="cd-unit">Ghante</span></div>
-    <div class="cd-box"><span class="cd-num" id="cd-m">00</span><span class="cd-unit">Min</span></div>
-    <div class="cd-box"><span class="cd-num" id="cd-s">00</span><span class="cd-unit">Sec</span></div>
-  </div>
-</div>
-</div>
+  <!-- ═══ CALENDAR ═══ -->
+  <section style="padding-top:6px">
+    <div class="wrap">
+      <div class="row-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg></div>
+        <div>
+          <h3>Save it in your calendar</h3>
+          <p>Get a reminder on your phone 30 minutes before we go live.</p>
+          <div class="cal">
+            <a class="btn-sm" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mind%20Rewiring%20Masterclass%20%E2%80%94%20Naveen%20Saharan&amp;dates=20261213T053000Z%2F20261213T073000Z&amp;details=Live%20masterclass%20with%20Naveen%20Saharan.%20The%20Zoom%20link%20will%20be%20shared%20in%20the%20WhatsApp%20community.&amp;location=Zoom%20Live">📅 Google Calendar</a>
+            <a class="btn-sm" href="#" id="ics-btn" download="mind-rewiring-masterclass.ics">🍎 Apple / Outlook</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- ═══════════ FOOTER ═══════════ -->
+  <!-- ═══ WHAT WE'LL COVER ═══ -->
+  <section>
+    <div class="wrap">
+      <span class="label">On Sunday</span>
+      <h2 class="h2">What We’ll <em>Cover Together</em></h2>
+      <div class="cover">
+        <div class="cv rv"><div class="n">01</div><h3>Why discipline keeps breaking</h3><p>What really pulls you back into old patterns once motivation fades.</p></div>
+        <div class="cv rv"><div class="n">02</div><h3>The 3-Step System</h3><p>Identity, Actions and Environment — taught live with real examples.</p></div>
+        <div class="cv rv"><div class="n">03</div><h3>Live Q&amp;A</h3><p>Ask your questions directly to Naveen during the session.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COACH ═══ -->
+  <section style="padding-top:6px">
+    <div class="wrap">
+      <div class="coach rv">
+        <img src="/naveen.jpg" alt="Naveen Saharan" width="120" height="120" loading="lazy">
+        <div>
+          <q>“I don’t motivate. I rewire.” See you on Sunday.</q>
+          <div class="who"><b>Naveen Saharan</b> · Founder, The Warrior Mind</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BEFORE SUNDAY ═══ -->
+  <section>
+    <div class="wrap">
+      <span class="label">Be Ready</span>
+      <h2 class="h2">Before <em>Sunday</em></h2>
+      <div class="check">
+        <div class="ck rv"><div class="e">⏰</div><div><b>Join 5 minutes early</b><span>So you don’t miss the start.</span></div></div>
+        <div class="ck rv"><div class="e">📶</div><div><b>Stable internet</b><span>Laptop or phone, fully charged.</span></div></div>
+        <div class="ck rv"><div class="e">📝</div><div><b>Notebook &amp; pen</b><span>You’ll want to write things down.</span></div></div>
+        <div class="ck rv"><div class="e">💭</div><div><b>Bring one question</b><span>About the pattern you most want to change.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SHARE ═══ -->
+  <section style="padding-top:6px">
+    <div class="wrap">
+      <div class="share rv">
+        <h2 class="h2">Know someone who <em>needs this?</em></h2>
+        <p>Change is easier with someone by your side. Invite a friend to join you on Sunday.</p>
+        <a class="btn-share" id="share-btn" target="_blank" rel="noopener" href="https://wa.me/?text=I%20just%20booked%20my%20seat%20for%20Naveen%20Saharan%E2%80%99s%20live%20Mind%20Rewiring%20Masterclass%20%E2%80%94%20Sunday%2C%2013%20Dec%2C%2011%20AM.%20Join%20me%3A%20https%3A%2F%2Fthewarriormind.in%2F">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          Share on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
 <footer>
-<div class="w">
-  <p class="fb">REWIRE: The Warrior Mindset Masterclass</p>
-  <p>With Naveen Saharan · © 2026 The Warrior Mind</p>
-</div>
+  <p><b>Mind Rewiring Masterclass</b> · With Naveen Saharan</p>
+  <p>© 2026 The Warrior Mind. All Rights Reserved.</p>
 </footer>
 
-<!-- ═══════════ SCRIPTS ═══════════ -->
-<script>
-// Countdown — Sunday, 13th Dec 2026, 11:00 AM IST (= 05:30 UTC)
-const target=new Date('2026-12-13T05:30:00Z').getTime();
-function updateCD(){
-  const d=target-Date.now();
-  if(d<=0)return;
-  const days=Math.floor(d/864e5),hrs=Math.floor((d%864e5)/36e5),mins=Math.floor((d%36e5)/6e4),secs=Math.floor((d%6e4)/1e3);
-  const p=n=>String(n).padStart(2,'0');
-  document.getElementById('cd-d').textContent=p(days);
-  document.getElementById('cd-h').textContent=p(hrs);
-  document.getElementById('cd-m').textContent=p(mins);
-  document.getElementById('cd-s').textContent=p(secs);
-}
-updateCD();setInterval(updateCD,1000);
-
-// Apple / other calendars — .ics file for 13 Dec 2026, 11:00 AM – 1:00 PM IST
-(function(){
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Warrior Mind//Masterclass//EN','BEGIN:VEVENT',
-    'UID:rewire-masterclass-20261213@thewarriormind.in','DTSTAMP:20261101T000000Z',
-    'DTSTART:20261213T053000Z','DTEND:20261213T073000Z',
-    'SUMMARY:REWIRE: The Warrior Mindset Masterclass',
-    'DESCRIPTION:Live masterclass with Naveen Saharan. Zoom link WhatsApp community mein aayega.',
-    'LOCATION:Zoom Live','BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Masterclass 30 min mein shuru','END:VALARM',
-    'END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const a=document.getElementById('ics-btn');
-  if(a)a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
-})();
-
-// Fade-in
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target)}})
-},{threshold:.1});
-document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
-</script>
+<!-- Sticky WhatsApp button (mobile only, hides while the WhatsApp card is on screen) -->
+<div class="sticky" id="sticky">
+  <a class="btn btn-wa" href="https://chat.whatsapp.com/JUuRBx5uEmyGw9fZTtWezE" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+    Join WhatsApp to get the Zoom link
+  </a>
+</div>
 
 <script>
 (function(){
-  const p = new URLSearchParams(location.search).get('payment_id');
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Payment ID from the Razorpay redirect (?payment_id=...) — inserted as text only. */
+  var p = new URLSearchParams(location.search).get('payment_id');
   if(p){
-    const note = document.createElement('p');
-    note.style.cssText = 'text-align:center;font-size:12px;color:#8A8AA6;margin:8px auto 18px;max-width:440px;overflow-wrap:anywhere';
-    note.textContent = 'Payment ID: ' + p + ' · Please save this for your records.';
-    const hero = document.querySelector('.conf-hero .w');
-    if(hero) hero.appendChild(note);
+    var el = document.getElementById('pid'), b = document.createElement('b');
+    b.textContent = p;
+    el.appendChild(document.createTextNode('Payment ID: ')); el.appendChild(b);
+    el.appendChild(document.createTextNode(' · Please keep this for your records.'));
+    el.hidden = false;
+  }
+
+  /* One short confetti burst. */
+  if(!reduce){
+    var box = document.getElementById('confetti'), colors = ['#ffd601','#ffe56b','#a12945','#ffffff','#25d366','#f3a7b8'];
+    for(var i = 0; i < 60; i++){
+      var c = document.createElement('i');
+      c.style.left = (Math.random() * 100) + '%';
+      c.style.background = colors[i % colors.length];
+      c.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+      c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      c.style.animationDuration = (2.4 + Math.random() * 2) + 's';
+      c.style.animationDelay = (Math.random() * .8) + 's';
+      box.appendChild(c);
+    }
+    setTimeout(function(){ box.innerHTML = ''; }, 5500);
+  }
+
+  /* Progress bar: 2 of 3 steps done. */
+  setTimeout(function(){ document.getElementById('bar').style.width = '67%'; }, 50);
+
+  /* Apple / Outlook calendar file: 13 Dec 2026, 11:00 AM – 1:00 PM IST, 30-min reminder. */
+  var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Warrior Mind//Masterclass//EN','BEGIN:VEVENT',
+    'UID:mind-rewiring-masterclass-20261213@thewarriormind.in','DTSTAMP:20261101T000000Z',
+    'DTSTART:20261213T053000Z','DTEND:20261213T073000Z',
+    'SUMMARY:Mind Rewiring Masterclass — Naveen Saharan',
+    'DESCRIPTION:Live masterclass with Naveen Saharan. The Zoom link will be shared in the WhatsApp community.',
+    'LOCATION:Zoom Live','BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Masterclass starts in 30 minutes',
+    'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var a = document.getElementById('ics-btn');
+  if(a) a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+
+  /* Reveal on scroll. */
+  var items = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, {threshold:.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('on'); });
+  }
+
+  /* Sticky WhatsApp button: show once the main WhatsApp card has scrolled out of view. */
+  var sticky = document.getElementById('sticky'), card = document.getElementById('whatsapp');
+  if('IntersectionObserver' in window && card){
+    var seen = false;
+    new IntersectionObserver(function(es){
+      var vis = es[0].isIntersecting;
+      if(vis) seen = true;
+      sticky.classList.toggle('on', seen && !vis);
+    }, {threshold:0}).observe(card);
   }
 })();
 </script>

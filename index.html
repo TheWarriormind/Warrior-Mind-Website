@@ -217,9 +217,32 @@
     .sticky .info{display:none}
     .sticky .btn{width:100%}
   }
+
+  /* ═══ Animated background: neural network + drifting glows ═══ */
+  .bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--cream)}
+  .bg-fx canvas{position:absolute;inset:0;width:100%;height:100%}
+  .bg-fx .blob{position:absolute;border-radius:50%;filter:blur(65px);opacity:.45;will-change:transform}
+  .bg-fx .b1{width:520px;height:520px;left:-140px;top:-120px;background:radial-gradient(circle,rgba(161,41,69,.55),transparent 70%);animation:drift1 22s ease-in-out infinite alternate}
+  .bg-fx .b2{width:460px;height:460px;right:-120px;top:30%;background:radial-gradient(circle,rgba(255,214,1,.6),transparent 70%);animation:drift2 26s ease-in-out infinite alternate}
+  .bg-fx .b3{width:560px;height:560px;left:20%;bottom:-200px;background:radial-gradient(circle,rgba(10,31,68,.35),transparent 70%);animation:drift3 30s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translate(18vw,22vh) scale(1.15)}}
+  @keyframes drift2{to{transform:translate(-22vw,-18vh) scale(.9)}}
+  @keyframes drift3{to{transform:translate(14vw,-26vh) scale(1.1)}}
+  body{background:transparent}
+  /* Let the background show through the light sections */
+  .hero{background:radial-gradient(900px 420px at 50% -10%,rgba(255,255,255,.85) 0,rgba(251,246,241,0) 70%)}
+  .learn,.meet{background:rgba(255,255,255,.55);backdrop-filter:blur(2px)}
+  .reg{background:linear-gradient(180deg,rgba(255,255,255,.6) 0,rgba(251,246,241,.2) 100%)}
+  @media (max-width:640px){.bg-fx .blob{filter:blur(48px);opacity:.38}.bg-fx .b1{width:340px;height:340px}.bg-fx .b2{width:300px;height:300px}.bg-fx .b3{width:360px;height:360px}}
+  /* Dark sections: slightly see-through so the network glows behind them too */
+  .stats{background:rgba(10,31,68,.9)}
+  .final{background:linear-gradient(135deg,rgba(10,31,68,.9),rgba(22,51,107,.88))}
+  footer{background:rgba(6,20,46,.93)}
+  @media (prefers-reduced-motion:reduce){.bg-fx .blob{animation:none}}
 </style>
 </head>
 <body>
+<div class="bg-fx" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><canvas id="bgNet"></canvas></div>
 
 <!-- ══ HERO ══ -->
 <header class="hero" id="hero">
@@ -822,6 +845,36 @@
       }
     });
   }
+})();
+</script>
+<script>
+/* Background "neural network": slowly drifting nodes joined by faint lines (rewiring theme). */
+(function(){
+  var c=document.getElementById('bgNet'); if(!c||!c.getContext) return;
+  var x=c.getContext('2d'), dpr=Math.min(window.devicePixelRatio||1,2), W,H,nodes=[],LINK=150;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cols=['161,41,69','10,31,68','131,97,71'];
+  function size(){
+    W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(80,Math.max(30,W*H/19000)));LINK=W<640?110:150;nodes=[];
+    for(var i=0;i<n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.42,vy:(Math.random()-.5)*.42,r:1.7+Math.random()*1.9,c:cols[i%3]});
+  }
+  function frame(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<nodes.length;i++){
+      var a=nodes[i];
+      if(!reduce){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;}
+      for(var j=i+1;j<nodes.length;j++){
+        var b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<LINK){x.strokeStyle='rgba('+a.c+','+(0.26*(1-d/LINK)).toFixed(3)+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}
+      }
+      x.fillStyle='rgba('+a.c+',.48)';x.beginPath();x.arc(a.x,a.y,a.r,0,6.283);x.fill();
+    }
+    if(!reduce&&!document.hidden)requestAnimationFrame(frame);
+  }
+  var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){size();if(reduce)frame();},200);});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!reduce)requestAnimationFrame(frame);});
+  size();frame();
 })();
 </script>
 </body>
