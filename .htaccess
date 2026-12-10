@@ -1,0 +1,12 @@
+# Block direct access to dotfiles (.env holds the Razorpay secret)
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# Let /api/create-order and /api/verify-payment resolve to their .php files
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.php -f
+  RewriteRule ^(.+)$ $1.php [L]
+</IfModule>

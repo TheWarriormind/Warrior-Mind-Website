@@ -1,0 +1,12 @@
+# Secrets - never commit (Razorpay keys live here on the server)
+.env
+.env.*
+!.env.example
+
+# OS / editor / hosting clutter
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.trash/
+*.log
