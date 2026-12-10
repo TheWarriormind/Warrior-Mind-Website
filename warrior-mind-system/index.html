@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M8KMH9CG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070605">
+<title>The Warrior Mind System — 18-Day Live Implementation Program</title>
+<meta name="description" content="The Warrior Mind is an 18-Day Live Implementation Program designed to help you break the cycle of overthinking, procrastination and inconsistency and build a practical system for taking action.">
+<meta property="og:title" content="The Warrior Mind System — 18-Day Live Implementation Program">
+<meta property="og:description" content="18 Daily LIVE Sessions with Naveen Sir, daily action tasks, accountability community and more. Join for ₹4,999.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070605;
+  --card:#0e0c09;
+  --gold:#e9b85c;
+  --gold2:#f7d98f;
+  --gold3:#b9852f;
+  --goldline:rgba(233,184,92,.55);
+  --goldsoft:rgba(233,184,92,.18);
+  --cream:#f6ead2;
+  --tx:#f3efe8;
+  --tx2:#d9d2c5;
+  --tx3:#9d958a;
+  --field:#0b0a08;
+  --fieldline:rgba(240,232,218,.55);
+  --err:#ff7b6b;
+  --hd:'Montserrat',system-ui,sans-serif;
+  --bd:'Lato',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:var(--bd);line-height:1.45;min-height:100vh;overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse 60% 38% at 50% 0%,rgba(233,184,92,.16),transparent 70%),
+    radial-gradient(ellipse 45% 40% at 18% 55%,rgba(233,184,92,.05),transparent 70%),
+    radial-gradient(ellipse 45% 40% at 82% 55%,rgba(233,184,92,.05),transparent 70%),
+    radial-gradient(ellipse 70% 30% at 50% 100%,rgba(233,184,92,.07),transparent 70%);}
+a{color:inherit;text-decoration:none}
+svg.ic{width:1em;height:1em;flex:none}
+
+.page{max-width:1200px;margin:0 auto;padding:clamp(22px,3vw,34px) clamp(16px,3vw,36px) 60px;position:relative}
+
+/* sparkles */
+.spark{position:absolute;color:var(--gold2);filter:drop-shadow(0 0 10px rgba(247,217,143,.8));pointer-events:none}
+.spark.s1{width:46px;height:46px;left:6%;top:120px}
+.spark.s2{width:38px;height:38px;right:7%;top:178px}
+
+/* ── header ── */
+header{text-align:center}
+.logo{width:clamp(110px,12vw,140px);height:auto;display:block;margin:0 auto 6px;filter:drop-shadow(0 0 14px rgba(233,184,92,.35))}
+.brand{font-family:var(--hd);font-weight:700;font-size:clamp(24px,3vw,33px);color:var(--cream);letter-spacing:.01em}
+.kicker{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;
+  font-family:var(--hd);font-weight:600;font-size:clamp(10px,1.3vw,15px);letter-spacing:.14em;text-transform:uppercase;color:var(--tx)}
+.kicker::before,.kicker::after{content:'';height:2px;width:clamp(26px,4vw,50px);background:var(--gold)}
+.kicker b{color:var(--gold);font-weight:700}
+h1{font-family:var(--hd);font-weight:800;font-size:clamp(34px,6vw,66px);line-height:1.08;letter-spacing:-.005em;margin-top:clamp(18px,2.4vw,26px);
+  background:linear-gradient(180deg,#ffe7a8 0%,#f2c46c 45%,#c98f33 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 14px rgba(233,184,92,.22))}
+.lead{max-width:1000px;margin:14px auto 0;font-size:clamp(15px,1.75vw,21px);color:var(--tx2);line-height:1.4}
+.lead strong{color:#fff;font-weight:900}
+.lead .g{color:var(--gold2)}
+
+/* ── layout ── */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:clamp(26px,3.6vw,42px);align-items:stretch}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:22px}}
+/* boxes a little smaller than the header */
+.grid{zoom:.94}
+@media(min-width:900px){.grid{zoom:.88;max-width:1180px;margin-left:auto;margin-right:auto}}
+
+.card{position:relative;border:1.5px solid var(--goldline);border-radius:28px;
+  background:linear-gradient(180deg,rgba(28,22,14,.85),rgba(10,9,7,.92));
+  box-shadow:0 0 0 1px rgba(233,184,92,.06) inset,0 0 38px rgba(233,184,92,.12),0 20px 60px rgba(0,0,0,.6);
+  padding:clamp(20px,3vw,28px) clamp(18px,3vw,26px)}
+.card::after{content:'';position:absolute;left:12%;right:12%;bottom:-1px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.85;filter:blur(.3px)}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:12px;border:1.5px solid var(--gold);border-radius:999px;
+  padding:7px 22px;font-family:var(--hd);font-weight:700;font-size:clamp(20px,2.3vw,26px);color:var(--cream);
+  background:rgba(233,184,92,.06);box-shadow:0 0 16px rgba(233,184,92,.15)}
+.pill.ic-pill{padding:2px 22px 2px 2px}
+.pill .bubble{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);
+  background:radial-gradient(circle at 35% 30%,#3a2a12,#120d07)}
+.pill .bubble svg{width:28px;height:28px;color:var(--gold2)}
+
+/* check list */
+.list{list-style:none;margin-top:20px;display:grid;gap:12px}
+.list li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:12px}
+.chk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,#f7d48a,#d39a3e);box-shadow:0 0 10px rgba(233,184,92,.35)}
+.chk svg{width:17px;height:17px;color:#1a1206}
+.list .t{font-family:var(--bd);font-weight:700;font-size:clamp(14.5px,1.5vw,18px);color:#fff;letter-spacing:-.01em;line-height:1.25;min-width:0;
+  padding-right:14px;position:relative;min-height:26px;display:flex;align-items:center}
+.list li.has-v .t::after{content:'';position:absolute;right:0;top:3px;bottom:3px;width:1.5px;background:rgba(240,232,218,.45)}
+.val{border:1.5px solid var(--gold);border-radius:999px;padding:2px 9px;font-size:clamp(12.5px,1.25vw,15px);color:var(--cream);
+  white-space:nowrap;text-align:center;min-width:118px;background:rgba(233,184,92,.05)}
+.val.short{min-width:96px;font-weight:700}
+.divide{height:1.5px;margin:22px 0 18px;background:linear-gradient(90deg,rgba(233,184,92,.15),rgba(233,184,92,.55),rgba(233,184,92,.15))}
+
+.total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px -8px 0;
+  border:2px solid var(--gold);border-radius:22px;padding:14px clamp(18px,3vw,32px);
+  background:linear-gradient(180deg,rgba(233,184,92,.08),rgba(233,184,92,.02));box-shadow:0 0 22px rgba(233,184,92,.2)}
+.total .k{font-family:var(--hd);font-weight:700;font-size:clamp(22px,2.6vw,31px);color:var(--cream)}
+.total .v s{text-decoration:none;position:relative;display:inline-block}
+.total .v s::after{content:'';position:absolute;left:-4%;right:-4%;top:50%;height:4px;border-radius:2px;background:#e5463a;transform:rotate(-10deg);box-shadow:0 0 6px rgba(229,70,58,.5)}
+.total .v{font-family:var(--hd);font-weight:800;font-size:clamp(30px,3.8vw,44px);color:#f2c15f;-webkit-text-fill-color:#f2c15f;text-shadow:0 1px 0 rgba(255,231,168,.25)}
+
+.contact h3{display:flex;align-items:center;gap:14px;font-family:var(--hd);font-weight:700;font-size:clamp(21px,2.3vw,26px);color:#fff}
+.contact .bubble{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);background:rgba(233,184,92,.06)}
+.contact .bubble svg{width:26px;height:26px;color:var(--gold2)}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 0;margin-top:14px;font-size:clamp(15px,1.45vw,17.5px);color:var(--tx)}
+.crow a{display:inline-flex;align-items:center;gap:12px;padding:0 4px}
+.crow a svg{width:26px;height:26px;color:var(--gold)}
+.crow .sep{width:1.5px;height:28px;background:rgba(240,232,218,.4);margin:0 clamp(10px,1.8vw,24px)}
+
+/* ── form card ── */
+.fcard{text-align:center;display:flex;flex-direction:column}
+.enroll{align-self:center;display:inline-block;padding:9px 28px;border-radius:999px;font-family:var(--hd);font-weight:700;
+  font-size:clamp(18px,2vw,22px);color:#1a1206;background:linear-gradient(180deg,#f9d88f,#e0a545);box-shadow:0 0 20px rgba(233,184,92,.35)}
+.fcard h2{font-family:var(--hd);font-weight:700;font-size:clamp(27px,3.4vw,38px);line-height:1.12;color:var(--cream);margin-top:16px}
+.fcard .sub{font-size:clamp(15px,1.7vw,19px);color:var(--tx2);margin-top:14px}
+form{text-align:left;margin-top:16px}
+.fg{margin-top:16px}
+.fg label{display:flex;align-items:center;gap:12px;font-family:var(--hd);font-weight:700;font-size:clamp(15px,1.6vw,18px);color:#fff;margin-bottom:9px}
+.fg label svg{width:24px;height:24px;color:var(--gold)}
+.inp{position:relative}
+.inp svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--tx2);pointer-events:none}
+.fg input,.fg select{width:100%;height:50px;border:1.5px solid var(--fieldline);border-radius:12px;background:var(--field);
+  color:#fff;font-family:var(--bd);font-size:16px;padding:0 16px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.inp input{padding-left:52px}
+.fg input::placeholder{color:#d8d2c8;opacity:.95}
+.fg input:focus,.fg select:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--goldsoft)}
+.phone{display:grid;grid-template-columns:112px 1fr;gap:8px}
+.fg select{cursor:pointer;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1.5 1.5l5.5 5.5 5.5-5.5' fill='none' stroke='%23f3efe8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center}
+.fg select option{background:#14110c;color:#fff}
+.err{display:none;color:var(--err);font-size:13px;margin-top:7px}
+.fg.bad .err{display:block}
+.fg.bad input{border-color:rgba(255,123,107,.7)}
+
+.pay{margin-top:clamp(28px,4vw,52px);width:100%;border:0;cursor:pointer;border-radius:22px;padding:20px 18px;
+  font-family:var(--hd);font-weight:700;font-size:clamp(24px,3vw,33px);color:#1a1206;display:flex;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(180deg,#fbe0a0 0%,#efbd63 45%,#d89a3c 100%);
+  box-shadow:0 0 0 1px rgba(255,236,190,.35) inset,0 10px 34px rgba(233,184,92,.35),0 0 50px rgba(233,184,92,.18);transition:transform .15s,filter .2s}
+.pay:hover{filter:brightness(1.05)}
+.pay:active{transform:translateY(1px)}
+.pay:disabled{opacity:.75;cursor:progress}
+.pay svg{width:30px;height:30px}
+
+.trust{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:center;margin-top:clamp(26px,3.4vw,40px);text-align:left}
+.trust div{display:flex;align-items:center;gap:12px;font-size:clamp(12.5px,1.3vw,15px);color:var(--tx);line-height:1.3;padding:0 clamp(10px,2vw,22px)}
+.trust div+div{border-left:1.5px solid rgba(240,232,218,.35)}
+.trust svg{width:34px;height:34px;color:var(--gold);flex:none}
+
+.done{display:none;text-align:center;margin-top:22px}
+.done .tick{width:74px;height:74px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f7d48a,#d39a3e);box-shadow:0 0 26px rgba(233,184,92,.45)}
+.done .tick svg{width:40px;height:40px;color:#1a1206}
+.done h3{font-family:var(--hd);font-weight:800;font-size:clamp(24px,3vw,32px);color:var(--cream);margin-top:18px}
+.done p{color:var(--tx2);font-size:17px;margin-top:10px}
+.done .pid{font-size:13px;color:var(--tx3);margin-top:14px;overflow-wrap:anywhere}
+.fcard.paid form,.fcard.paid .trust,.fcard.paid .sub{display:none}
+.fcard.paid .done{display:block}
+
+footer{text-align:center;color:var(--tx3);font-size:13px;margin-top:40px;padding-bottom:84px}
+
+/* ── sticky floating CTA bar ── */
+.sbar{position:fixed;left:50%;bottom:14px;z-index:50;width:min(980px,calc(100% - 24px));
+  transform:translate(-50%,140%);opacity:0;transition:transform .35s ease,opacity .35s ease;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 22px;
+  border:1.5px solid var(--goldline);border-radius:999px;
+  background:linear-gradient(180deg,rgba(30,24,15,.92),rgba(10,9,7,.94));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 0 30px rgba(233,184,92,.18),0 14px 40px rgba(0,0,0,.65)}
+.sbar.on{transform:translate(-50%,0);opacity:1}
+.sbar .si{display:flex;align-items:center;gap:14px;min-width:0}
+.sbar .st{font-family:var(--hd);font-weight:700;font-size:16px;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar .st small{display:block;font-family:var(--bd);font-weight:400;font-size:12.5px;color:var(--tx3);letter-spacing:.02em}
+.sbar .sp{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.sbar .sp s{color:var(--tx3);font-size:14px}
+.sbar .sp b{font-family:var(--hd);font-weight:800;font-size:22px;background:linear-gradient(180deg,#ffe7a8,#e6ad4f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sbar .sdiv{width:1.5px;height:30px;background:rgba(240,232,218,.3)}
+.sbar a{flex:none;display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 26px;
+  font-family:var(--hd);font-weight:700;font-size:17px;color:#1a1206;
+  background:linear-gradient(180deg,#fbe0a0 0%,#efbd63 45%,#d89a3c 100%);box-shadow:0 0 22px rgba(233,184,92,.35)}
+.sbar a svg{width:20px;height:20px}
+@media(max-width:700px){
+  .sbar{padding:8px 8px 8px 16px;bottom:10px}
+  .sbar .st,.sbar .sdiv{display:none}
+  .sbar .sp b{font-size:20px}
+  .sbar a{padding:12px 18px;font-size:15px}
+}
+
+@media(max-width:520px){
+  .list li{grid-template-columns:26px 1fr auto;gap:9px}
+  .chk{width:26px;height:26px}.chk svg{width:15px;height:15px}
+  .list .t{padding-right:9px}
+  .val{min-width:0;padding:3px 8px}
+  .val.short{min-width:0}
+  .total{margin:22px 0 0}
+  .crow{flex-direction:column;align-items:flex-start}
+  .crow .sep{display:none}
+  .trust div{padding:0 8px;gap:8px}
+  .trust svg{width:26px;height:26px}
+  .spark{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 7 8.5-7"/></g></symbol>
+  <symbol id="i-mail-fill" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="currentColor"/><path d="M3.5 6.5l8.5 7 8.5-7" fill="none" stroke="#0e0c09" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user-fill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.7 1 1.4 1.6 1.9.6.5 1.2.8 1.8 1 .2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.2 1.2-.7 1.6-.5.4-1.4.7-2.4.4-1.6-.5-3.1-1.4-4.3-2.7-1-1-1.8-2.3-2.1-3.5-.2-.8 0-1.7.4-2.2z" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3.5 12h16M13.5 5.5L20 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.8l7.5 2.8v5.8c0 4.8-3.2 8.4-7.5 9.9-4.3-1.5-7.5-5.1-7.5-9.9V5.6z"/><path d="M8.3 11.8l2.6 2.6 4.9-5"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2L4.5 13.5h6.2L9.5 22l9-12h-6.3z" fill="currentColor"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="8" width="18" height="4.5" rx="1"/><rect x="4.5" y="13.5" width="15" height="8" rx="1"/><path d="M12 8c-1.5-3.5-5.5-4.2-6.2-2.2-.6 1.7 2 2.2 6.2 2.2zm0 0c1.5-3.5 5.5-4.2 6.2-2.2.6 1.7-2 2.2-6.2 2.2z"/></g><path d="M12 8v13.5" stroke="#120d07" stroke-width="1.6"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13" width="4" height="6" rx="1.6" fill="currentColor"/><rect x="16.5" y="13" width="4" height="6" rx="1.6" fill="currentColor"/><path d="M18.5 19c0 1.5-1.8 2.5-5 2.5"/></g></symbol>
+  <symbol id="i-spark" viewBox="0 0 40 40"><path d="M20 0c1.3 11.3 4.2 16.9 20 20-15.8 3.1-18.7 8.7-20 20-1.3-11.3-4.2-16.9-20-20C15.8 16.9 18.7 11.3 20 0z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="page">
+  <svg class="spark s1" aria-hidden="true"><use href="#i-spark"/></svg>
+  <svg class="spark s2" aria-hidden="true"><use href="#i-spark"/></svg>
+
+  <header>
+    <svg class="logo" viewBox="0 0 140 84" role="img" aria-label="The Warrior Mind logo">
+      <defs>
+        <linearGradient id="lg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".55" stop-color="#eab45a"/><stop offset="1" stop-color="#b9852f"/></linearGradient>
+        <linearGradient id="lg-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9dcc3"/></linearGradient>
+      </defs>
+      <path d="M12 12L44 72L70 28L96 72L128 12" fill="none" stroke="url(#lg-light)" stroke-width="9" stroke-linejoin="miter" stroke-miterlimit="10"/>
+      <path d="M36 12L56 52L70 30L84 52L104 12" fill="none" stroke="url(#lg-gold)" stroke-width="9" stroke-linejoin="miter" stroke-miterlimit="10"/>
+      <path d="M70 46V16" stroke="url(#lg-gold)" stroke-width="7"/>
+      <path d="M58 20L70 2l12 18z" fill="url(#lg-gold)"/>
+    </svg>
+    <div class="brand">The Warrior Mind</div>
+    <div class="kicker"><span><b>18-Day</b> Live Implementation Program</span></div>
+    <h1>The Warrior Mind System</h1>
+    <p class="lead">The Warrior Mind is an <strong class="g">18-Day Live Implementation Program</strong> designed to help you break the cycle of <strong>overthinking, procrastination and inconsistency</strong> and build a practical system for taking action.</p>
+  </header>
+
+  <main class="grid">
+    <!-- ═══ LEFT: recap ═══ -->
+    <section class="card" aria-label="What you get">
+      <div class="pill">Let’s Recap</div>
+      <ul class="list">
+        <li class="has-v"><span class="chk"><svg class="ic"><use href="#i-check"/></svg></span><span class="t">18 Daily LIVE Sessions with Naveen Sir</span><span class="val">Value: ₹18,000</span></li>
+        <li class="has-v"><span class="chk"><svg class="ic"><use href="#i-check"/></svg></span><span class="t">18 Daily Action Tasks</span><span class="val">Value: ₹9,000</span></li>
+        <li class="has-v"><span class="chk"><svg class="ic"><use href="#i-check"/></svg></span><span class="t">Private Accountability Community</span><span class="val">Value: ₹10,000</span></li>
+        <li class="has-v"><span class="chk"><svg class="ic"><use href="#i-check"/></svg></span><span class="t">Habit &amp; Discipline Tracker</span><span class="val">Value: ₹5,000</span></li>
+        <li class="has-v"><span class="chk"><svg class="ic"><use href="#i-check"/></svg></span><span class="t">Workbook + Practical Frameworks</span><span class="val">Value: ₹3,000</span></li>
+        <li class="has-v"><span class="chk"><svg class="ic"><use href="#i-check"/></svg></span><span class="t">Weekly Review Sessions</span><span class="val">Value: ₹5,000</span></li>
+        <li><span class="chk"><svg class="ic"><use href="#i-check"/></svg></span><span class="t">30-Day Replay Access</span><span></span></li>
+      </ul>
+
+      <div class="divide"></div>
+
+      <div class="pill ic-pill"><span class="bubble"><svg class="ic"><use href="#i-gift"/></svg></span>Bonus</div>
+      <ul class="list">
+        <li class="has-v"><span class="chk"><svg class="ic"><use href="#i-check"/></svg></span><span class="t">Personal Live Session with Naveen Sir</span><span class="val short">₹25,000</span></li>
+        <li class="has-v"><span class="chk"><svg class="ic"><use href="#i-check"/></svg></span><span class="t">Manifestation Mastery Session</span><span class="val short">₹8,000</span></li>
+        <li class="has-v"><span class="chk"><svg class="ic"><use href="#i-check"/></svg></span><span class="t">Instagram Mastery Session</span><span class="val short">₹10,000</span></li>
+      </ul>
+
+      <div class="total"><span class="k">Total Value:</span><span class="v"><s>₹93,000</s></span></div>
+
+      <div class="divide"></div>
+
+      <div class="contact">
+        <h3><span class="bubble"><svg class="ic"><use href="#i-headset"/></svg></span>Contact us :-</h3>
+        <div class="crow">
+          <a href="https://wa.me/918619784937" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>+91 86197 84937</a>
+          <span class="sep" aria-hidden="true"></span>
+          <a href="mailto:warriormind.in@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>warriormind.in@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ RIGHT: enroll form ═══ -->
+    <section class="card fcard" id="enroll" aria-label="Enroll">
+      <span class="enroll">Enroll Now</span>
+      <h2>Join The Warrior Mind<br>18-Day Program</h2>
+      <p class="sub">Fill in your details below to secure your seat.</p>
+
+      <form id="wmsForm" novalidate>
+        <div class="fg" id="fg-name">
+          <label for="f-name"><svg class="ic"><use href="#i-user-fill"/></svg>Name *</label>
+          <div class="inp"><svg class="ic"><use href="#i-user"/></svg>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Enter your full name" required></div>
+          <p class="err">Please enter your name.</p>
+        </div>
+
+        <div class="fg" id="fg-email">
+          <label for="f-email"><svg class="ic"><use href="#i-mail-fill"/></svg>Email *</label>
+          <div class="inp"><svg class="ic"><use href="#i-mail"/></svg>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email address" required></div>
+          <p class="err">Please enter a valid email address.</p>
+        </div>
+
+        <div class="fg" id="fg-wa">
+          <label for="f-whatsapp"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp Number *</label>
+          <div class="phone">
+            <select id="f-cc" name="country" aria-label="Country code">
+              <option value="91" data-iso="IN" selected>+91</option>
+              <option value="1" data-iso="US">+1</option>
+              <option value="44" data-iso="GB">+44</option>
+              <option value="971" data-iso="AE">+971</option>
+              <option value="966" data-iso="SA">+966</option>
+              <option value="974" data-iso="QA">+974</option>
+              <option value="965" data-iso="KW">+965</option>
+              <option value="968" data-iso="OM">+968</option>
+              <option value="973" data-iso="BH">+973</option>
+              <option value="65" data-iso="SG">+65</option>
+              <option value="60" data-iso="MY">+60</option>
+              <option value="61" data-iso="AU">+61</option>
+              <option value="64" data-iso="NZ">+64</option>
+              <option value="977" data-iso="NP">+977</option>
+              <option value="880" data-iso="BD">+880</option>
+              <option value="94" data-iso="LK">+94</option>
+              <option value="49" data-iso="DE">+49</option>
+              <option value="33" data-iso="FR">+33</option>
+              <option value="27" data-iso="ZA">+27</option>
+            </select>
+            <input id="f-whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Enter your WhatsApp number" required>
+          </div>
+          <p class="err" id="wa-err">Please enter a valid WhatsApp number.</p>
+        </div>
+
+        <button type="submit" class="pay" id="payBtn">Pay ₹4,999 Now <svg class="ic"><use href="#i-arrow"/></svg></button>
+      </form>
+
+      <div class="done" role="status" aria-live="polite">
+        <div class="tick"><svg class="ic"><use href="#i-check"/></svg></div>
+        <h3>You’re In! Payment Successful</h3>
+        <p>Welcome to The Warrior Mind 18-Day Program. Our team will contact you on WhatsApp shortly with the next steps.</p>
+        <p class="pid" id="pid"></p>
+      </div>
+
+      <div class="trust">
+        <div><svg class="ic"><use href="#i-shield"/></svg><span>Secure<br>Payment</span></div>
+        <div><svg class="ic"><use href="#i-bolt"/></svg><span>Instant<br>Confirmation</span></div>
+        <div><svg class="ic"><use href="#i-shield"/></svg><span>100%<br><span style="white-space:nowrap">Safe &amp; Trusted</span></span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sbar" id="sbar" aria-hidden="true">
+    <div class="si">
+      <span class="st">The Warrior Mind System<small>18-Day Live Implementation Program</small></span>
+      <span class="sdiv" aria-hidden="true"></span>
+      <span class="sp"><s>₹93,000</s><b>₹4,999</b></span>
+    </div>
+    <a href="#enroll" id="sbarBtn" tabindex="-1">Enroll Now <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+
+  <footer>© 2026 The Warrior Mind. All Rights Reserved.</footer>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(function(){
+  'use strict';
+  var PRODUCT = 'warrior-mind-system';
+
+  /* Sticky CTA: shows after the header, hides while the Pay button is on screen. */
+  (function(){
+    var bar = document.getElementById('sbar'), link = document.getElementById('sbarBtn');
+    var head = document.querySelector('header'), formCard = document.getElementById('enroll');
+    var pastHead = false, formSeen = false;
+    function upd(){
+      var on = pastHead && !formSeen;
+      bar.classList.toggle('on', on);
+      bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+      link.tabIndex = on ? 0 : -1;
+    }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(e){ pastHead = !e[0].isIntersecting; upd(); }).observe(head);
+      new IntersectionObserver(function(e){ formSeen = e[0].isIntersecting; upd(); }).observe(document.getElementById('payBtn'));
+    }
+    link.addEventListener('click', function(ev){
+      ev.preventDefault();
+      formCard.scrollIntoView({ behavior:'smooth', block:'center' });
+      setTimeout(function(){ try{ document.getElementById('f-name').focus({ preventScroll:true }); }catch(e){} }, 600);
+    });
+  })();
+
+  /* UTM params + click IDs, kept for the session (same storage key as the home page). */
+  function captureTracking(){
+    var p = new URLSearchParams(window.location.search);
+    var keys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid'];
+    var stored = {};
+    try{ stored = JSON.parse(sessionStorage.getItem('rr_tracking') || '{}'); }catch(e){}
+    var out = Object.assign({}, stored);
+    keys.forEach(function(k){ var v = p.get(k); if(v) out[k] = v; });
+    if(!out.referrer && document.referrer) out.referrer = document.referrer;
+    if(!out.landing_url) out.landing_url = window.location.href;
+    try{ sessionStorage.setItem('rr_tracking', JSON.stringify(out)); }catch(e){}
+    return out;
+  }
+  var TRACKING = captureTracking();
+
+  var form = document.getElementById('wmsForm');
+  var btn = document.getElementById('payBtn');
+  var card = document.getElementById('enroll');
+  var nameI = document.getElementById('f-name');
+  var emailI = document.getElementById('f-email');
+  var waI = document.getElementById('f-whatsapp');
+  var ccS = document.getElementById('f-cc');
+
+  function digits(){ return waI.value.replace(/\D/g,'').replace(/^0+/,''); }
+  function setBad(id, bad){ document.getElementById(id).classList.toggle('bad', bad); return !bad; }
+  function checkName(){ return setBad('fg-name', nameI.value.trim().length < 2); }
+  function checkEmail(){ return setBad('fg-email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailI.value.trim())); }
+  function checkWa(){
+    var n = digits(), cc = ccS.value;
+    if(cc === '91' && n.length === 12 && n.indexOf('91') === 0) n = n.slice(2);
+    var ok = cc === '91' ? /^[6-9]\d{9}$/.test(n) : (n.length >= 6 && n.length <= 14);
+    document.getElementById('wa-err').textContent = cc === '91'
+      ? 'Please enter a valid 10-digit Indian mobile number.'
+      : 'Please enter a valid WhatsApp number.';
+    return setBad('fg-wa', !ok);
+  }
+  nameI.addEventListener('blur', function(){ if(nameI.value) checkName(); });
+  emailI.addEventListener('blur', function(){ if(emailI.value) checkEmail(); });
+  waI.addEventListener('blur', function(){ if(waI.value) checkWa(); });
+  [nameI, emailI, waI].forEach(function(el){ el.addEventListener('input', function(){ el.closest('.fg').classList.remove('bad'); }); });
+  ccS.addEventListener('change', function(){ if(waI.value) checkWa(); });
+
+  var originalHTML = btn.innerHTML;
+  function reset(){ btn.disabled = false; btn.innerHTML = originalHTML; }
+
+  async function callApi(url, bodyData){
+    var res;
+    try{
+      res = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(bodyData) });
+    }catch(e){
+      throw new Error('Network error. Unable to reach payment server. Please check your internet connection.');
+    }
+    if(res.status === 404 && url.indexOf('.php') === -1){
+      try{
+        var r2 = await fetch(url + '.php', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(bodyData) });
+        if(r2.status !== 404) res = r2;
+      }catch(e){}
+    }
+    var ct = res.headers.get('content-type') || '';
+    if(ct.indexOf('application/json') === -1) throw new Error('Payment server error (HTTP ' + res.status + '). Please try again.');
+    var data = await res.json();
+    if(!res.ok) throw new Error(data.error || ('Payment server returned error (' + res.status + ').'));
+    return data;
+  }
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var ok = [checkName(), checkEmail(), checkWa()];
+    if(ok.indexOf(false) !== -1){
+      var first = form.querySelector('.fg.bad input'); if(first) first.focus();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Secure checkout loading…';
+
+    var cc = ccS.value, n = digits();
+    if(cc === '91' && n.length === 12 && n.indexOf('91') === 0) n = n.slice(2);
+    var opt = ccS.options[ccS.selectedIndex];
+    var lead = Object.assign({}, TRACKING, {
+      name: nameI.value.trim(),
+      email: emailI.value.trim(),
+      whatsapp: n,
+      whatsapp_full: cc + n,
+      whatsapp_e164: '+' + cc + n,
+      country_code: '+' + cc,
+      country_iso: opt.getAttribute('data-iso'),
+      product: PRODUCT,
+      source: 'warrior-mind-system-page',
+      page_url: window.location.href,
+      submitted_at: new Date().toISOString()
+    });
+
+    try{
+      if(typeof Razorpay === 'undefined') throw new Error('Payment gateway failed to load. Please disable any adblocker and try again.');
+
+      var order = await callApi('/api/create-order', { product: PRODUCT, currency: 'INR', lead: lead });
+      if(!order || !order.order_id) throw new Error('Could not initiate payment order.');
+
+      var rzp = new Razorpay({
+        key: order.key_id,
+        amount: order.amount,
+        currency: order.currency || 'INR',
+        name: 'The Warrior Mind',
+        description: 'The Warrior Mind System — 18-Day Program',
+        order_id: order.order_id,
+        prefill: { name: lead.name, email: lead.email, contact: lead.whatsapp_full },
+        notes: { source: lead.source, product: PRODUCT, utm_source: order.utm_source || 'Webinar', name: lead.name, email: lead.email, whatsapp: lead.whatsapp_e164 },
+        theme: { color: '#E0A545' },
+        modal: { ondismiss: reset },
+        handler: async function(resp){
+          btn.textContent = 'Verifying payment…';
+          try{
+            var v = await callApi('/api/verify-payment', {
+              razorpay_order_id: resp.razorpay_order_id,
+              razorpay_payment_id: resp.razorpay_payment_id,
+              razorpay_signature: resp.razorpay_signature,
+              lead: lead
+            });
+            if(!v || !v.verified) throw new Error((v && v.error) || 'Payment verification failed.');
+            document.getElementById('pid').textContent = 'Payment ID: ' + resp.razorpay_payment_id + ' · Please save this for your records.';
+            card.classList.add('paid');
+            card.scrollIntoView({ behavior:'smooth', block:'center' });
+            try{ window.dataLayer && window.dataLayer.push({ event:'wms_purchase', value:4999, currency:'INR', transaction_id: resp.razorpay_payment_id }); }catch(e){}
+          }catch(err){
+            alert('Payment was submitted, but verification returned: ' + err.message + '\n\nPlease do not pay again yet. Contact us on WhatsApp +91 86197 84937 with your payment ID: ' + resp.razorpay_payment_id);
+            reset();
+          }
+        }
+      });
+      rzp.on('payment.failed', function(){ alert('Payment failed or was cancelled. Please try again.'); reset(); });
+      rzp.open();
+    }catch(err){
+      alert(err.message || 'Unable to start checkout. Please try again.');
+      reset();
+    }
+  });
+})();
+</script>
+</body>
+</html>
