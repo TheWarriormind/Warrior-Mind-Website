@@ -249,9 +249,10 @@
   .coach-card b{font-size:26px;font-weight:700;line-height:1.2;margin-bottom:4px}
   .coach-card .role,.coach-card .exp{display:block;color:var(--navy);font-size:16px;font-weight:500;line-height:1.45}
   .coach-card hr{border:0;border-top:1px solid #d8cfc8;width:110px;margin:14px auto}
-  .social{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .social{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:center;gap:14px}
+  .soc+.soc{padding-left:14px;border-left:1px solid #e2d7cf}
   .soc{display:flex;align-items:center;gap:10px}
-  .soc strong{color:var(--tx);font-size:17px;font-weight:700}
+  .soc strong{color:var(--tx);font-size:16px;font-weight:700;white-space:nowrap}
   .soc-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 30px}
   .soc-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
   .soc-ic.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
@@ -282,7 +283,9 @@
   /* Learn cards with illustrations */
   .lcard{padding:0 0 24px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
   .lcard .art{border-bottom:1px solid var(--line);margin-bottom:18px}
-  .lcard .art svg{display:block;width:100%;height:auto}
+  .lcard .art{aspect-ratio:320/150;overflow:hidden;background:#efe7e0}
+  .lcard .art img{display:block;width:100%;height:100%;object-fit:cover}
+  .lcard .n{z-index:1;color:rgba(255,255,255,.85);text-shadow:0 2px 8px rgba(0,0,0,.35)}
   .lcard .n{top:12px;right:14px;font-size:30px;color:rgba(10,31,68,.22)}
   .lcard h3,.lcard p{padding:0 24px}
   .learn{background:#fff}
@@ -296,6 +299,53 @@
     .ev h3{font-size:17px}.ev p{font-size:14.5px}
     .btn{font-size:17px;padding:16px 20px}
   }
+
+  /* ═══ Fresh + glow pass ═══ */
+  :root{--bg:#f7f2ed;--pink:#e0406a}
+  body{background:
+      radial-gradient(900px 600px at 85% -5%,rgba(255,214,1,.14),transparent 60%),
+      radial-gradient(800px 600px at 0% 20%,rgba(224,64,106,.10),transparent 60%),
+      var(--bg)}
+  .hero{background:
+      radial-gradient(520px 420px at 30% 62%,rgba(224,64,106,.16),transparent 70%),
+      radial-gradient(600px 380px at 78% 55%,rgba(255,214,1,.14),transparent 70%),
+      url(/bg-lines.svg) left top/auto 100% no-repeat}
+  .why,.reg{background:url(/bg-lines.svg) left center/auto 115% no-repeat,transparent}
+  /* Gradient emphasis text */
+  .h-xl em,.h-lg em{background:linear-gradient(90deg,var(--maroon),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--maroon)}
+  .kicker{background:linear-gradient(90deg,var(--maroon),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .pill{background:linear-gradient(90deg,var(--maroon),#c8335a,var(--maroon));box-shadow:0 10px 26px rgba(214,54,95,.35)}
+  /* Coach: glowing circle */
+  .coach-photo::before{background:radial-gradient(circle at 50% 40%,#fff 55%,#fff5f7 100%);box-shadow:0 0 0 10px rgba(255,255,255,.55),0 24px 60px rgba(214,54,95,.28),0 0 90px rgba(255,214,1,.25)}
+  .coach-photo::after{border-color:rgba(224,64,106,.55)}
+  .coach-card{border:1px solid rgba(224,64,106,.14);box-shadow:0 18px 44px rgba(161,41,69,.14),0 0 0 6px rgba(255,255,255,.5)}
+  .coach-card b{background:linear-gradient(90deg,var(--maroon),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  /* Event panel: frosted white with soft glow */
+  .event{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(201,171,147,.7);box-shadow:0 20px 50px rgba(161,41,69,.12)}
+  .ev{box-shadow:0 6px 18px rgba(10,31,68,.06);transition:transform .2s,box-shadow .2s}
+  .ev:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(214,54,95,.15)}
+  .ev .ic{background:linear-gradient(135deg,#9a7355,#6f4f38);box-shadow:0 6px 14px rgba(131,97,71,.35)}
+  /* Stats: richer navy with glowing numbers */
+  .stats{background:linear-gradient(90deg,#0a1f44,#16336b 50%,#0a1f44)}
+  .stats b{text-shadow:0 0 18px rgba(255,214,1,.45)}
+  .st-ic{filter:drop-shadow(0 0 6px rgba(255,214,1,.5))}
+  /* Cards lift and glow */
+  .check,.wcard,.lcard,.ocard,details{transition:transform .2s,box-shadow .2s}
+  .check:hover,.wcard:hover,.lcard:hover,.ocard:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(214,54,95,.14)}
+  .check{box-shadow:0 6px 18px rgba(10,31,68,.05)}
+  .check i{background:linear-gradient(135deg,var(--maroon),var(--pink));box-shadow:0 4px 10px rgba(214,54,95,.35)}
+  .wn{background:linear-gradient(135deg,var(--navy),#1d3f80)}
+  .lcard{border-top:0;box-shadow:0 12px 30px rgba(10,31,68,.08)}
+  .lcard .art{border-bottom:4px solid;border-image:linear-gradient(90deg,var(--maroon),var(--pink),var(--gold)) 1}
+  .pillars span{background:linear-gradient(135deg,var(--navy),#1d3f80);box-shadow:0 8px 20px rgba(10,31,68,.2)}
+  .learn,.meet{background:rgba(255,255,255,.7)}
+  .fbox{box-shadow:0 24px 60px rgba(161,41,69,.14),0 0 0 6px rgba(255,255,255,.5);border-top-color:var(--pink)}
+  .final{background:radial-gradient(600px 300px at 50% 0%,rgba(255,214,1,.16),transparent 70%),linear-gradient(135deg,#0a1f44,#16336b)}
+  .final .btn{box-shadow:0 0 0 6px rgba(255,214,1,.15),0 14px 34px rgba(255,214,1,.35)}
+  @media (max-width:420px){.soc strong{font-size:14.5px}.social{gap:10px}.soc+.soc{padding-left:10px}.soc-ic{width:26px;height:26px;flex-basis:26px}.soc-ic svg{width:17px;height:17px}}
+  .soc-icons{display:inline-flex;gap:6px}
+  .soc-note{display:block;margin-top:8px;font-size:12.5px;color:var(--tx2);letter-spacing:.02em}
+  @media (max-width:420px){.soc-icons{gap:4px}}
 </style>
 </head>
 <body>
@@ -315,10 +365,12 @@
           <span class="role">Neuroplasticity Expert</span>
           <span class="exp">6+ Years Of Experience</span>
           <hr>
-          <div class="social">
-            <div class="soc"><i class="soc-ic ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg></i><strong>9L+ Followers</strong></div>
-            <div class="soc"><i class="soc-ic yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 8.5v7l6-3.5z" fill="#fff" stroke="none"/></svg></i><strong>10 Cr+ Views / 30 Days</strong></div>
+          <div class="social" title="Instagram + YouTube combined">
+            <span class="soc-icons"><i class="soc-ic ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg></i><i class="soc-ic yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 8.5v7l6-3.5z" fill="#fff" stroke="none"/></svg></i></span>
+            <div class="soc"><strong>9L+ Followers</strong></div>
+            <div class="soc"><strong>10 Cr+ Views</strong></div>
           </div>
+          <span class="soc-note">Across Instagram &amp; YouTube</span>
         </div>
       </div>
 
@@ -350,8 +402,8 @@
 <!-- ══ STATS ══ -->
 <div class="stats">
   <div class="wrap stats-grid">
-    <div><i class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg></i><b>9L+</b><span>Followers</span></div>
-    <div><i class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></i><b>10 Cr+</b><span>Views / 30 Days</span></div>
+    <div><i class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.7.2 4.5 1.9 5 4.9"/></svg></i><b>9L+</b><span>Followers · IG + YT</span></div>
+    <div><i class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></i><b>10 Cr+</b><span>Views · IG + YT</span></div>
     <div><i class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i><b>1M+</b><span>Avg Reach / Reel</span></div>
     <div><i class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg></i><b>6 Mo</b><span>Daily Content, Zero Miss</span></div>
     <div><i class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></i><b>7+ Figure</b><span>Businesses</span></div>
@@ -396,32 +448,13 @@
     <h2 class="h-lg">What You Will Learn <em>In The Masterclass</em></h2>
     <p class="sub">Motivation is a short-lived spike — then your brain falls back to its default pattern. You don’t need more motivation. You need a new default pattern.</p>
     <div class="learn-grid" style="text-align:left">
-      <div class="lcard"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#f6ece6"/>
-<path d="M18 112 62 92l34 8 38-30 32-10 34 52 34-14 50 24" fill="none" stroke="#a12945" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".22"/>
-<g fill="none" stroke-width="10" stroke-linecap="round"><rect x="34" y="57" width="92" height="36" rx="18" stroke="#0a1f44"/>
-<path d="M152 57h-22a18 18 0 0 0 0 36h22" stroke="#a12945" transform="rotate(-10 140 75) translate(-4 6)"/>
-<path d="M170 57h22a18 18 0 0 1 0 36h-22" stroke="#a12945" transform="rotate(12 182 75) translate(6 -6)"/>
-<rect x="196" y="57" width="92" height="36" rx="18" stroke="#0a1f44"/></g>
-<g stroke="#e0a800" stroke-width="3" stroke-linecap="round"><path d="M161 44v-14M150 48l-8-10M172 48l8-10M161 106v14M150 102l-8 10M172 102l8 10"/></g></svg></div><span class="n">01</span>
+      <div class="lcard"><div class="art"><img src="/img/learn-1.jpg" alt="Man with arms open on a mountain top at sunset, feeling free" width="800" height="375" loading="lazy" decoding="async"></div><span class="n">01</span>
         <h3>Why your discipline keeps breaking — and what’s really behind it</h3>
         <p>Understand why your brain returns to old patterns once motivation fades — and the mechanism top performers quietly use.</p></div>
-      <div class="lcard"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#edf0f6"/>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5z" fill="#a12945"/></marker></defs>
-<g fill="none" stroke="#a12945" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ah)"><path d="M104 38q56-26 112 0"/><path d="M254 74q-6 40-56 50"/><path d="M122 126q-48-10-58-52"/></g>
-<g font-family="Poppins,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" fill="#0a1f44">
-<circle cx="76" cy="44" r="28" fill="#fff" stroke="#0a1f44" stroke-width="3"/><text x="76" y="48">Identity</text>
-<circle cx="244" cy="44" r="28" fill="#fff" stroke="#0a1f44" stroke-width="3"/><text x="244" y="48">Actions</text>
-<circle cx="160" cy="116" r="31" fill="#fff" stroke="#0a1f44" stroke-width="3"/><text x="160" y="119.5" font-size="8.6">Environment</text></g>
-<circle cx="160" cy="58" r="20" fill="#a12945"/><text x="160" y="66" font-family="Poppins,sans-serif" font-size="22" font-weight="800" text-anchor="middle" fill="#fff">3</text></svg></div><span class="n">02</span>
+      <div class="lcard"><div class="art"><img src="/img/learn-2.jpg" alt="Man meditating calmly in a sunlit garden" width="800" height="375" loading="lazy" decoding="async"></div><span class="n">02</span>
         <h3>The 3-Step System that breaks the cycle of overthinking and inconsistency</h3>
         <p>Not vague advice — a structured system that works on Identity, Actions and Environment, taught live with real examples.</p></div>
-      <div class="lcard"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#f3eee4"/>
-<rect x="110" y="20" width="100" height="120" rx="12" fill="#fff" stroke="#0a1f44" stroke-width="3"/><rect x="138" y="12" width="44" height="18" rx="6" fill="#0a1f44"/>
-<g stroke-linecap="round" stroke-linejoin="round"><circle cx="132" cy="54" r="9" fill="#a12945"/><path d="M127.5 54l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M150 54h44" stroke="#d9cabd" stroke-width="7"/>
-<circle cx="132" cy="82" r="9" fill="#a12945"/><path d="M127.5 82l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M150 82h36" stroke="#d9cabd" stroke-width="7"/>
-<circle cx="132" cy="110" r="9" fill="none" stroke="#a12945" stroke-width="2.5"/><path d="M150 110h40" stroke="#d9cabd" stroke-width="7"/></g>
-<g fill="none" stroke="#836147" stroke-width="3" stroke-linecap="round"><circle cx="258" cy="62" r="26"/><path d="M258 48v14l10 7"/></g>
-<g fill="none" stroke="#e0a800" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M44 118l18-18 14 12 22-28"/><path d="M86 84h12v12"/></g></svg></div><span class="n">03</span>
+      <div class="lcard"><div class="art"><img src="/img/learn-3.jpg" alt="Happy family playing with their baby in a garden" width="800" height="375" loading="lazy" decoding="async"></div><span class="n">03</span>
         <h3>A simple action plan built around your real life</h3>
         <p>No complex routine — a simple system designed to fit around your job, business and family.</p></div>
     </div>
