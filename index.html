@@ -348,6 +348,11 @@
   @media (max-width:420px){.soc-icons{gap:4px}}
   /* Hero title: heavier weight */
   .hero .h-xl{font-weight:800;letter-spacing:-.02em}
+  /* Top label: steady, with a blinking live dot */
+  .pill{display:inline-flex;align-items:center;gap:10px}
+  .live-dot{width:9px;height:9px;border-radius:50%;background:#ffd601;box-shadow:0 0 0 0 rgba(255,214,1,.7);animation:liveBlink 1.2s ease-in-out infinite;flex:0 0 9px}
+  @keyframes liveBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,214,1,.7)}50%{opacity:.35;box-shadow:0 0 0 7px rgba(255,214,1,0)}}
+  @media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
 </style>
 </head>
 <body>
@@ -355,7 +360,7 @@
 <!-- ══ HERO ══ -->
 <header class="hero" id="hero">
   <div class="wrap center">
-    <span class="pill">Mind Rewiring Masterclass</span>
+    <span class="pill"><i class="live-dot" aria-hidden="true"></i>Mind Rewiring Masterclass</span>
     <h1 class="h-xl">You Know What To Do. You’re Capable.<br><em>So Why Don’t You Do It?</em></h1>
     <p class="sub" style="margin-top:14px">A live masterclass on the 3-Step Mind Rewiring System — for people who start strong, then slip back into old patterns. With Naveen Saharan.</p>
 
