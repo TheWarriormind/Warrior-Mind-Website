@@ -353,6 +353,44 @@
   .live-dot{width:9px;height:9px;border-radius:50%;background:#ffd601;box-shadow:0 0 0 0 rgba(255,214,1,.7);animation:liveBlink 1.2s ease-in-out infinite;flex:0 0 9px}
   @keyframes liveBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,214,1,.7)}50%{opacity:.35;box-shadow:0 0 0 7px rgba(255,214,1,0)}}
   @media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
+
+  /* ═══ Hinglish version: CTA placement, urgency, blue-tinted vivid theme ═══ */
+  .hero-cta{display:none}
+  @media (max-width:900px){.hero-cta{display:block;margin:20px auto 0}}
+  .sec-cta{margin-top:34px;text-align:center}
+  .seat-note{margin-top:10px;font-size:13.5px;font-weight:600;color:var(--maroon);text-align:center;line-height:1.5}
+  .seats{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,#fff1f4,#eef3ff);border:1px dashed rgba(224,64,106,.45);font-size:14px;color:var(--navy);text-align:center}
+  .seats b{color:var(--maroon)}
+  .seats-form{margin:6px 0 18px}
+  .seats-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e0406a;margin-right:6px;vertical-align:middle;animation:liveBlink 1.2s ease-in-out infinite;box-shadow:0 0 0 0 rgba(224,64,106,.6)}
+  .seat-note .seats-dot{margin:-2px 7px 0 0}
+  .seat-bar{height:8px;border-radius:999px;background:#e9e3f3;overflow:hidden;margin:8px 0 4px}
+  .seat-bar i{display:block;height:100%;background:linear-gradient(90deg,#e0406a,#ffb300)}
+  .seat-count{display:block;font-size:12.5px;color:var(--tx2)}
+  .pay-note{margin-top:10px;font-size:13px;color:var(--tx2);text-align:center}
+  /* Blue-tinted background with vivid glows */
+  :root{--bg:#eef2ff}
+  body{background:
+      radial-gradient(900px 640px at 100% 0%,rgba(79,124,255,.22),transparent 60%),
+      radial-gradient(800px 600px at 0% 30%,rgba(224,64,106,.14),transparent 60%),
+      radial-gradient(900px 700px at 50% 100%,rgba(120,90,255,.14),transparent 60%),
+      linear-gradient(180deg,#eaf0ff 0%,#f3efff 45%,#fdf1f4 100%) fixed}
+  .hero{background:
+      radial-gradient(560px 440px at 28% 62%,rgba(79,124,255,.22),transparent 70%),
+      radial-gradient(560px 380px at 78% 55%,rgba(224,64,106,.18),transparent 70%),
+      url(/bg-lines-blue.svg) left top/auto 100% no-repeat}
+  .why,.reg{background:url(/bg-lines-blue.svg) left center/auto 115% no-repeat,transparent}
+  .learn,.meet{background:rgba(255,255,255,.55)}
+  .coach-photo::before{box-shadow:0 0 0 10px rgba(255,255,255,.6),0 24px 60px rgba(79,124,255,.30),0 0 90px rgba(224,64,106,.25)}
+  .coach-photo::after{border-color:rgba(79,124,255,.55)}
+  .event{background:rgba(255,255,255,.7);border-color:rgba(79,124,255,.35);box-shadow:0 20px 50px rgba(79,124,255,.16)}
+  .check,.wcard,.lcard,.ocard,details,.coach-card,.fbox{box-shadow:0 10px 30px rgba(79,124,255,.10)}
+  .stats{background:linear-gradient(90deg,#0a1f44,#1f3f9a 50%,#0a1f44)}
+  @media (max-width:600px){.seats{font-size:13px}}
+  @media (max-width:600px){
+    .pill{display:inline-block;font-size:14.5px;line-height:1.45;padding:10px 22px;max-width:94%}
+    .pill .live-dot{display:inline-block;vertical-align:middle;margin:-3px 8px 0 0}
+  }
 </style>
 </head>
 <body>
@@ -360,9 +398,10 @@
 <!-- ══ HERO ══ -->
 <header class="hero" id="hero">
   <div class="wrap center">
-    <span class="pill"><i class="live-dot" aria-hidden="true"></i>Mind Rewiring Masterclass</span>
-    <h1 class="h-xl">You Know What To Do. You’re Capable.<br><em>So Why Don’t You Do It?</em></h1>
-    <p class="sub" style="margin-top:14px">A live masterclass on the 3-Step Mind Rewiring System — for people who start strong, then slip back into old patterns. With Naveen Saharan.</p>
+    <span class="pill"><i class="live-dot" aria-hidden="true"></i>Your Journey To A Stronger Mindset Starts Here</span>
+    <h1 class="h-xl">Sab ki zimmedari uthate ho,<br><em>bas apne liye kuch time nahi bachta?</em></h1>
+    <p class="sub" style="margin-top:14px">Family, kaam, EMI — sab sambhalte-sambhalte gussa, tension aur overthinking badhti jaati hai. Naveen Saharan ke saath <b>2 ghante ki Live Masterclass</b> mein seekho woh <b>3-Step Mind Rewiring System</b>, jo aapko apne mann aur aadaton ka control wapas lene mein madad karta hai.</p>
+    <div class="hero-cta"><a class="btn" href="#register">Register Now <span class="price"><s>₹999</s> ₹49</span></a><p class="seat-note"><i class="seats-dot" aria-hidden="true"></i>Limited Seats · Sun, 20th Dec · 11 AM IST · Live Only</p></div>
 
     <div class="hero-grid">
       <div class="coach">
@@ -377,7 +416,6 @@
             <div class="soc"><strong>9L+ Followers</strong></div>
             <div class="soc"><strong>10 Cr+ Views</strong></div>
           </div>
-          <span class="soc-note">Across Instagram &amp; YouTube</span>
         </div>
       </div>
 
@@ -400,6 +438,7 @@
             <h3>Duration</h3><p>2 Hours</p>
           </div>
         </div>
+        <div class="seats"><i class="seats-dot" aria-hidden="true"></i><b>Limited Seats</b> · Live Only<div class="seat-bar" hidden><i></i></div><span class="seat-count" hidden></span></div>
         <a class="btn" href="#register">Register Now <span class="price"><s>₹999</s> ₹49</span></a>
       </div>
     </div>
@@ -421,30 +460,32 @@
 <section>
   <div class="wrap center">
     <span class="kicker">The Mirror</span>
-    <h2 class="h-lg">Does This Sound <em>Like You?</em></h2>
+    <h2 class="h-lg">Kya yeh <em>aap ho?</em></h2>
     <div class="check-grid" style="text-align:left">
-      <div class="check"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><p>“Kal se pakka” — <em>tomorrow, for sure</em> — has become the line you say most often.</p></div>
-      <div class="check"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><p>You start the morning with a plan, and end the night with guilt and your phone in your hand.</p></div>
-      <div class="check"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><p>You know you can do better than the people around you. It just doesn’t show in your results.</p></div>
-      <div class="check"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><p>You’ve tried motivational videos, meditation and timetables. None of it stuck.</p></div>
-      <div class="check"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><p>Your mind never switches off — you overthink every decision, even the small ones.</p></div>
-      <div class="check"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><p>Work, family and money pressure take everything, and nothing is left for yourself.</p></div>
+      <div class="check"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><p>Raat ko sochte ho “kal se sab badlega” — aur subah uthkar wahi purana routine repeat karte ho.</p></div>
+      <div class="check"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><p>Motivation milta hai, 2 din fire rehte ho, teesre din sab normal — phir wahi guilt, wahi frustration.</p></div>
+      <div class="check"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><p>Gym, journaling, early morning — start sab kuch karte ho, par 1 week se zyada kuch tikta nahi.</p></div>
+      <div class="check"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><p>Dimaag mein 100 plans hain, par ek bhi execute nahi hota — kyunki overthinking har cheez pe brake laga deti hai.</p></div>
+      <div class="check"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><p>Jaante ho ki potential hai, talent hai — par results mein kuch nahi dikhta. Aur yahi sabse zyada chubhta hai.</p></div>
+      <div class="check"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i><p>Kaam, family aur paison ka pressure sab le jaata hai — apne liye kuch bachta hi nahi.</p></div>
     </div>
-    <p class="sub" style="margin-top:28px">If you saw yourself in three or more of these, this masterclass is for you. And no — it’s not because you’re lazy or not capable.</p>
+    <p class="sub" style="margin-top:28px">Agar inmein se 3 ya zyada points mein aapne khud ko dekha — toh yeh masterclass aapke liye hai. Aur sabse pehle yeh samajh lo: <b>yeh aapki galti nahi hai.</b></p>
+    <div class="sec-cta"><a class="btn" href="#register">Register Now <span class="price"><s>₹999</s> ₹49</span></a><p class="seat-note"><i class="seats-dot" aria-hidden="true"></i>Limited Seats · Live Only</p></div>
   </div>
 </section>
 
 <!-- ══ WHY NOTHING HAS WORKED ══ -->
 <section class="why">
   <div class="wrap center">
-    <span class="kicker">The Real Reason</span>
-    <h2 class="h-lg">Why Nothing Has Worked <em>So Far</em></h2>
+    <span class="kicker">The Truth</span>
+    <h2 class="h-lg">Motivation kaam kyun <em>nahi karta</em></h2>
     <div class="why-grid" style="text-align:left">
-      <div class="wcard"><span class="wn">01</span><h3>Motivation fades</h3><p>A video or a seminar feels great while it lasts. Then your brain quietly returns to its default pattern.</p></div>
-      <div class="wcard"><span class="wn">02</span><h3>Routines without a system break</h3><p>A new timetable is easy to start — and just as easy to drop the moment work or family gets busy.</p></div>
-      <div class="wcard"><span class="wn">03</span><h3>No one keeps you on track</h3><p>Doing it alone, it’s easy to give up without anyone noticing. Structure and accountability change that.</p></div>
+      <div class="wcard"><span class="wn">01</span><h3>Motivation ek chemical spike hai</h3><p>Video ya seminar se 24-48 ghante energy rehti hai — phir brain chupchaap apne purane default pattern pe wapas aa jaata hai.</p></div>
+      <div class="wcard"><span class="wn">02</span><h3>Bina system ke routine toot jaata hai</h3><p>Naya timetable shuru karna aasaan hai — aur kaam ya family mein busy hote hi chhodna bhi utna hi aasaan.</p></div>
+      <div class="wcard"><span class="wn">03</span><h3>Akele koi track pe nahi rakhta</h3><p>Akele haar maan lena aasaan hai — kisi ko pata bhi nahi chalta. Structure aur accountability yahi badalte hain.</p></div>
     </div>
-    <p class="why-line">The problem isn’t you. <em>It’s the method.</em></p>
+    <p class="why-line">Aapko zyada motivation nahi chahiye. <em>Aapko apna default pattern badalna hai.</em></p>
+    <div class="sec-cta"><a class="btn" href="#register">Register Now <span class="price"><s>₹999</s> ₹49</span></a><p class="seat-note"><i class="seats-dot" aria-hidden="true"></i>Limited Seats · Live Only</p></div>
   </div>
 </section>
 
@@ -452,33 +493,34 @@
 <section class="learn">
   <div class="wrap center">
     <span class="kicker">Inside The Masterclass</span>
-    <h2 class="h-lg">What You Will Learn <em>In The Masterclass</em></h2>
-    <p class="sub">Motivation is a short-lived spike — then your brain falls back to its default pattern. You don’t need more motivation. You need a new default pattern.</p>
+    <h2 class="h-lg">Masterclass mein aap <em>kya seekhoge</em></h2>
+    <p class="sub">Identity, Actions aur Environment — teeno pe kaam karne wala 3-Step System, live, real examples ke saath.</p>
     <div class="learn-grid" style="text-align:left">
       <div class="lcard"><div class="art"><img src="/img/learn-1.jpg" alt="Man with arms open on a mountain top at sunset, feeling free" width="640" height="300" loading="lazy" decoding="async"></div><span class="n">01</span>
-        <h3>Why your discipline keeps breaking — and what’s really behind it</h3>
-        <p>Understand why your brain returns to old patterns once motivation fades — and the mechanism top performers quietly use.</p></div>
+        <h3>Woh asli reason — aapki discipline 2 din se zyada kyun nahi tikti</h3>
+        <p>Samjhoge ki motivation ke baad brain purane pattern pe wapas kyun jaata hai — aur woh mechanism jo top performers quietly use karte hain.</p></div>
       <div class="lcard"><div class="art"><img src="/img/learn-2.jpg" alt="Man meditating calmly in a sunlit garden" width="640" height="300" loading="lazy" decoding="async"></div><span class="n">02</span>
-        <h3>The 3-Step System that breaks the cycle of overthinking and inconsistency</h3>
-        <p>Not vague advice — a structured system that works on Identity, Actions and Environment, taught live with real examples.</p></div>
+        <h3>Woh 3-Step System jo overthinking, procrastination aur inconsistency ka cycle todne ke liye bana hai</h3>
+        <p>Vague advice nahi — Identity, Actions aur Environment pe kaam karne wala structured system, live sikhaya jayega.</p></div>
       <div class="lcard"><div class="art"><img src="/img/learn-3.jpg" alt="Happy family playing with their baby in a garden" width="640" height="300" loading="lazy" decoding="async"></div><span class="n">03</span>
-        <h3>A simple action plan built around your real life</h3>
-        <p>No complex routine — a simple system designed to fit around your job, business and family.</p></div>
+        <h3>Ek simple action plan jo aapki real life mein fit ho</h3>
+        <p>Koi complex routine nahi — job, business aur family ke saath chalne wala simple plan, jise aap kal subah se shuru kar sakte ho.</p></div>
     </div>
-    <div class="pillars"><span>1 · Identity</span><span>2 · Actions</span><span>3 · Environment</span></div>
+    <div class="pillars"><span>1 · Identity Reset</span><span>2 · Action Conditioning</span><span>3 · Environment &amp; Accountability</span></div>
+    <div class="sec-cta"><a class="btn" href="#register">Register Now <span class="price"><s>₹999</s> ₹49</span></a><p class="seat-note"><i class="seats-dot" aria-hidden="true"></i>Limited Seats · Live Only</p></div>
   </div>
 </section>
 
 <!-- ══ OUTCOMES ══ -->
 <section>
   <div class="wrap center">
-    <span class="kicker">What You’ll Work Towards</span>
-    <h2 class="h-lg">The Changes You’ve <em>Been Wanting</em></h2>
+    <span class="kicker">The Shift</span>
+    <h2 class="h-lg">Woh badlaav jinki taraf <em>aap kaam karoge</em></h2>
     <div class="out-grid">
-      <div class="ocard"><div class="em">🌅</div><h3>Mornings On Your Terms</h3><p>Building a morning that starts with a plan, not the snooze button.</p></div>
-      <div class="ocard"><div class="em">📵</div><h3>Phone Back Under Control</h3><p>Taking back the hours that quietly disappear into scrolling.</p></div>
-      <div class="ocard"><div class="em">🎯</div><h3>The One Important Task</h3><p>Acting on what matters most, instead of postponing it again.</p></div>
-      <div class="ocard"><div class="em">🕊️</div><h3>Peace Of Mind</h3><p>Quieting the overthinking that drains your energy and focus.</p></div>
+      <div class="ocard"><div class="em">🌅</div><h3>Subah clarity ke saath</h3><p>Snooze ki jagah, ek clear plan ke saath din shuru karne ki aadat.</p></div>
+      <div class="ocard"><div class="em">📵</div><h3>Phone wapas control mein</h3><p>Scrolling mein chupchaap jaane wale ghante wapas lena.</p></div>
+      <div class="ocard"><div class="em">🎯</div><h3>Woh ek zaroori kaam</h3><p>Jo sabse zaroori hai, use phir se taalne ki jagah uspe action lena.</p></div>
+      <div class="ocard"><div class="em">🕊️</div><h3>Mann ki shaanti</h3><p>Energy aur focus kha jaane wali overthinking ko shaant karna.</p></div>
     </div>
     <div style="margin-top:36px"><a class="btn" href="#register">Register Now <span class="price"><s>₹999</s> ₹49</span></a></div>
   </div>
@@ -492,10 +534,10 @@
       <span class="kicker">Meet Your Coach</span>
       <div class="meet-name">Naveen Saharan</div>
       <div class="meet-role">Founder, The Warrior Mind</div>
-      <div class="quote">“I don’t motivate. I rewire.”</div>
-      <p>He comes from a small town. His father served in the Army. He didn’t learn discipline at a seminar — he saw it at home and installed it in himself.</p>
-      <p>He left his hometown, moved to Jaipur and completed a law degree. Then he built 3 businesses in 3 different niches — all three running successfully today. All of it through mindset, not motivation.</p>
-      <p>Naveen saw that capable people are everywhere — professionals, business owners, parents — but most of them are stuck. In this masterclass he teaches the complete 3-Step Mind Rewiring System — start to finish, live.</p>
+      <div class="quote">“Main motivate nahi karta. Main rewire karta hoon.”</div>
+      <p>Naveen chhote shehar se hain. Father Army mein the. Discipline kisi seminar mein nahi seekhi — ghar mein dekhi, aur khud pe install ki.</p>
+      <p>Shehar chhoda. Jaipur aaye. Law ki degree poori ki. Phir 3 alag niches mein 3 businesses khade kiye — teeno aaj successfully chal rahe hain. Yeh sab mindset se hua, motivation se nahi.</p>
+      <p>Naveen ne dekha ki capable log har jagah hain — professionals, business owners, parents — par zyadatar stuck hain. Is masterclass mein woh poora 3-Step Mind Rewiring System shuru se aakhir tak, live sikhate hain.</p>
     </div>
   </div>
 </section>
@@ -505,10 +547,11 @@
   <div class="wrap">
     <div class="fbox">
       <span class="kicker">Register Now</span>
-      <h2 class="h-lg">Book Your Seat — <em>Just ₹49</em></h2>
+      <h2 class="h-lg">Apni seat book karo — <em>sirf ₹49</em></h2>
       <p class="mmeta">Sunday, 20th December 2026 · 11:00 AM IST · Live With Naveen Saharan</p>
+      <div class="seats seats-form"><i class="seats-dot" aria-hidden="true"></i><b>Limited Seats</b> · Live Only<div class="seat-bar" hidden><i></i></div><span class="seat-count" hidden></span></div>
       <form id="regForm">
-        <div class="fg"><label for="f-name">Your Name</label>
+        <div class="fg"><label for="f-name">Aapka Naam</label>
           <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Enter your full name" required></div>
         <div class="fg"><label for="f-email">Email Address</label>
           <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email" required></div>
@@ -517,12 +560,13 @@
             <select id="f-cc" name="country" aria-label="Country code"></select>
             <input id="f-whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="WhatsApp number" required>
           </div>
-          <p class="hlp">You’ll get the masterclass link and reminders on this number.</p>
+          <p class="hlp">Masterclass ka link aur reminders isi number pe aayenge.</p>
           <p class="cc-note" id="f-cc-note"><svg class="ic"></svg><span></span></p>
           <p class="err" id="f-wa-err"></p></div>
         <button type="submit" class="btn">Register Now <span class="price"><s>₹999</s> ₹49</span></button>
+        <p class="pay-note">Agle step mein UPI / Card se ₹49 ka secure payment (Razorpay)</p>
       </form>
-      <p class="msafe">🔒 Your information is 100% safe and will never be shared.</p>
+      <p class="msafe">🔒 Aapki jaankari 100% safe hai aur kabhi share nahi ki jayegi.</p>
     </div>
   </div>
 </section>
@@ -530,16 +574,16 @@
 <!-- ══ FAQ ══ -->
 <section>
   <div class="wrap center">
-    <h2 class="h-lg">Frequently Asked <em>Questions</em></h2>
+    <h2 class="h-lg">Aksar poochhe jaane wale <em>sawaal</em></h2>
     <div class="faq" style="text-align:left">
-      <details><summary>When is the masterclass?</summary><p>Sunday, 20th December 2026 at 11:00 AM IST — 2 hours in total.</p></details>
-      <details><summary>What is the fee?</summary><p>Just ₹49 — a one-time entry.</p></details>
-      <details><summary>Will there be a recording?</summary><p>No. This masterclass is LIVE and happens only once.</p></details>
-      <details><summary>How will I get the masterclass link?</summary><p>The link and reminders will be sent to the WhatsApp number you give when registering.</p></details>
-      <details><summary>I’m 40+. Is it too late for me?</summary><p>No. This masterclass is built for working adults at any stage of life — many of the people who join Naveen are in their 30s, 40s and beyond.</p></details>
-      <details><summary>I have a busy job or business. Will I have time?</summary><p>The masterclass is 2 hours, live. The system is designed to fit around a busy schedule — not to add another long routine.</p></details>
-      <details><summary>I have health issues. Can I still join?</summary><p>Yes. Nothing in the masterclass requires physical activity. If you have a medical or mental-health condition, please keep following your doctor’s advice — this masterclass is not a substitute for professional care.</p></details>
-      <details><summary>Who is this masterclass for?</summary><p>For people who overthink, start things and then quit, and are looking for a clear system. This is not another motivational talk.</p></details>
+      <details><summary>Masterclass kab hai?</summary><p>Sunday, 20th December 2026, subah 11:00 baje (IST) — kul 2 ghante.</p></details>
+      <details><summary>Fee kitni hai?</summary><p>Sirf ₹49 — one-time entry.</p></details>
+      <details><summary>Kya yeh live hai?</summary><p>Haan. Poori masterclass live hogi — Naveen ke saath, real time mein. Seats limited hain.</p></details>
+      <details><summary>Masterclass ka link kaise milega?</summary><p>Register karte samay diye gaye WhatsApp number pe link aur reminders bheje jayenge.</p></details>
+      <details><summary>Meri umar 40+ hai. Kya ab der ho gayi?</summary><p>Nahi. Yeh masterclass har umar ke working adults ke liye hai — Naveen se judne wale kai log 30, 40 aur usse upar ki umar ke hain.</p></details>
+      <details><summary>Job ya business mein busy rehta hoon. Time milega?</summary><p>Masterclass 2 ghante ki hai, live. System busy schedule ke saath chalne ke liye bana hai — koi aur lamba routine jodne ke liye nahi.</p></details>
+      <details><summary>Mujhe health issues hain. Kya join kar sakta hoon?</summary><p>Haan. Masterclass mein koi physical activity nahi hai. Agar koi medical ya mental-health condition hai, toh apne doctor ki salah maante rahein — yeh masterclass professional care ki jagah nahi hai.</p></details>
+      <details><summary>Yeh masterclass kiske liye hai?</summary><p>Unke liye jo overthink karte hain, start karke chhod dete hain, aur ek clear system dhoondh rahe hain. Yeh ek aur motivational talk nahi hai.</p></details>
     </div>
   </div>
 </section>
@@ -547,10 +591,10 @@
 <!-- ══ FINAL CTA ══ -->
 <section class="final">
   <div class="wrap">
-    <h2 class="h-lg">One Decision. One Masterclass. <em>One Chance.</em></h2>
-    <p>Every “kal se” quietly costs something — money, opportunities, peace of mind. You’ve made it this far down the page, which means part of you already knows it’s time to do something different.</p>
+    <h2 class="h-lg">Ek decision. Ek masterclass. <em>Ek mauka.</em></h2>
+    <p>Har “kal se” chupchaap kuch le jaata hai — paisa, mauke, mann ki shaanti. Aap yahan tak padhte aaye ho, matlab aapke andar ka ek hissa jaanta hai ki ab kuch alag karne ka time hai.</p>
     <a class="btn" href="#register">Register Now <span class="price"><s>₹999</s> ₹49</span></a>
-    <p class="cta-note" style="color:#cfd6e6;margin-top:12px">Sunday, 20th December 2026 · 11:00 AM IST</p>
+    <p class="cta-note" style="color:#cfd6e6;margin-top:12px">Sunday, 20th December 2026 · 11:00 AM IST · Live Only · Limited Seats</p>
   </div>
 </section>
 
@@ -564,7 +608,7 @@
 </footer>
 
 <div class="sticky" id="sticky">
-  <div class="info"><b>₹49</b> · Sunday, 20th Dec · 11 AM IST</div>
+  <div class="info"><b>₹49</b> · Limited Seats · Sun, 20th Dec · 11 AM IST</div>
   <a class="btn" href="#register">Register Now <span class="price"><s>₹999</s> ₹49</span></a>
 </div>
 
@@ -961,6 +1005,32 @@
       }
     });
   }
+})();
+</script>
+<script>
+/* ═══ Seats left — fill in REAL numbers only ═══
+   SEATS_TOTAL  = total seats you will actually allow for this masterclass
+   SEATS_BOOKED = real paid bookings so far (Razorpay → Payments, this masterclass)
+   Leave either as null and the page shows just "Limited Seats · Live Only". */
+(function(){
+  var SEATS_TOTAL = null, SEATS_BOOKED = null;
+  if (typeof SEATS_TOTAL !== 'number' || typeof SEATS_BOOKED !== 'number' || SEATS_TOTAL <= 0) return;
+  var booked = Math.max(0, Math.min(SEATS_BOOKED, SEATS_TOTAL)), left = SEATS_TOTAL - booked;
+  var pct = Math.round(booked / SEATS_TOTAL * 100);
+  var label = left > 0 ? 'Sirf ' + left + ' seats bachi hain' : 'Seats full';
+  document.querySelectorAll('.seats').forEach(function(el){
+    var bar = el.querySelector('.seat-bar'), cnt = el.querySelector('.seat-count');
+    el.querySelector('b').textContent = label;
+    bar.hidden = false; cnt.hidden = false;
+    bar.firstElementChild.style.width = pct + '%';
+    cnt.textContent = booked + ' / ' + SEATS_TOTAL + ' seats booked';
+  });
+  document.querySelectorAll('.seat-note').forEach(function(el){
+    var dot = el.querySelector('.seats-dot');
+    el.textContent = '';
+    if (dot) el.appendChild(dot);
+    el.appendChild(document.createTextNode(label + ' · Live Only'));
+  });
 })();
 </script>
 </body>
