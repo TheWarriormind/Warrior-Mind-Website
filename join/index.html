@@ -19,6 +19,7 @@ var EVENT = {
   whatsappLink: "https://chat.whatsapp.com/BEivsCieUX33hRLzVav8cW",                         // e.g. "warrior"       (blank = hidden)
   dateText:  "Sunday, 20 Dec 2026",
   timeText:  "11:00 AM – 1:00 PM IST",
+  zoomShowFrom: "2026-12-19T00:00:00+05:30", // Zoom button stays hidden before this (1 day before)
   start:     "2026-12-20T11:00:00+05:30", // used for the LIVE NOW badge
   end:       "2026-12-20T13:00:00+05:30"
 };
@@ -130,9 +131,15 @@ var EVENT = {
 
   var btn = $('zoom-btn');
   if (EVENT.whatsappLink) $('wa-btn').href = EVENT.whatsappLink; else $('wa-btn').style.display = 'none';
-  if (EVENT.zoomLink) {
-    btn.href = EVENT.zoomLink;
+  if (EVENT.zoomLink) btn.href = EVENT.zoomLink;
+  // Zoom button hidden until zoomShowFrom (re-checked every 30s, so it appears without a reload)
+  function zoomGate(){
+    var open = EVENT.zoomLink && Date.now() >= Date.parse(EVENT.zoomShowFrom);
+    btn.style.display = open ? '' : 'none';
+    $('wa-btn').style.marginTop = open ? '' : '0';
+    return open;
   }
+  if (!zoomGate()) var gt = setInterval(function(){ if (zoomGate()) clearInterval(gt); }, 30000);
 
   var c = [];
   if (EVENT.meetingId) c.push('Meeting ID: <b>' + EVENT.meetingId + '</b>');
