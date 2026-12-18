@@ -221,13 +221,13 @@
 
   /* ═══ CTA shine: a light streak sweeps across every button ═══ */
   .btn{position:relative;overflow:hidden;isolation:isolate}
-  .btn::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;z-index:1;pointer-events:none;
+  .btn::after{content:"";position:absolute;top:0;left:0;width:50%;height:100%;z-index:1;pointer-events:none;
     background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.55) 50%,transparent 100%);
-    transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+    transform:translateX(-150%) skewX(-20deg);will-change:transform;animation:shine 3.2s ease-in-out infinite}
   .final .btn::after{background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.75) 50%,transparent 100%)}
   .btn:hover::after{animation-duration:1.1s}
   .btn:disabled::after{animation:none;opacity:0}
-  @keyframes shine{0%{left:-75%}45%,100%{left:130%}}
+  @keyframes shine{0%{transform:translateX(-150%) skewX(-20deg)}45%,100%{transform:translateX(260%) skewX(-20deg)}}
   @media (prefers-reduced-motion:reduce){.btn::after{animation:none;opacity:0}}
 
   /* ═══ Reference-style refresh: fonts, theme background, hero, CTA, cards ═══ */
@@ -408,7 +408,7 @@
 
     <div class="hero-grid">
       <div class="coach">
-        <div class="coach-photo"><img src="/naveen-cutout.png" alt="Naveen Saharan" width="640" height="640"></div>
+        <div class="coach-photo"><img src="/naveen-cutout.png" alt="Naveen Saharan" width="640" height="640" fetchpriority="high" decoding="async"></div>
         <div class="coach-card">
           <b>Naveen Saharan</b>
           <span class="role">Neuroplasticity Expert</span>
@@ -529,7 +529,7 @@
 <!-- ══ MEET YOUR COACH ══ -->
 <section class="meet">
   <div class="wrap meet-grid">
-    <div class="meet-img"><img src="/Warrior-Mind-18-Day-System/img/naveen-portrait.jpg" alt="Naveen Saharan" loading="lazy"></div>
+    <div class="meet-img"><img src="/Warrior-Mind-18-Day-System/img/naveen-portrait.jpg" alt="Naveen Saharan" width="800" height="900" loading="lazy" decoding="async"></div>
     <div>
       <span class="kicker">Meet Your Coach</span>
       <div class="meet-name">Naveen Saharan</div>
@@ -640,7 +640,7 @@
 </script>
 
 
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <script>
 (function(){
   'use strict';

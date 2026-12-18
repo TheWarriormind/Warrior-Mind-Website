@@ -70,9 +70,9 @@ var EVENT = {
     background:linear-gradient(90deg,#1f5cff 0%,#2d8cff 50%,#1f5cff 100%);
     box-shadow:0 0 0 6px rgba(45,140,255,.14),0 14px 30px rgba(31,92,255,.35);transition:transform .15s}
   .btn:hover{transform:translateY(-2px)}
-  .btn::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;z-index:-1;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
-  @keyframes shine{0%{left:-75%}45%,100%{left:130%}}
+  .btn::after{content:"";position:absolute;top:0;left:0;width:50%;height:100%;z-index:-1;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-150%) skewX(-20deg);will-change:transform;animation:shine 3.2s ease-in-out infinite}
+  @keyframes shine{0%{transform:translateX(-150%) skewX(-20deg)}45%,100%{transform:translateX(260%) skewX(-20deg)}}
   .btn svg{width:24px;height:24px;flex:0 0 auto}
   .btn-wa{margin-top:10px;background:linear-gradient(90deg,#1aa952 0%,#25d366 50%,#1aa952 100%);box-shadow:0 0 0 6px rgba(37,211,102,.14),0 12px 26px rgba(26,169,82,.3);font-size:16.5px;padding:14px 20px}
   .btn.off{background:#c9d1e6;box-shadow:none;pointer-events:none;color:#55505a}
