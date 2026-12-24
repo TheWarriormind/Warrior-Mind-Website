@@ -17,12 +17,8 @@ var EVENT = {
   meetingId: "",                         // e.g. "123 456 7890"  (blank = hidden)
   passcode:  "",                         // e.g. "warrior"       (blank = hidden)
   whatsappLink: "https://chat.whatsapp.com/BEivsCieUX33hRLzVav8cW",
-  dateText:  "Sunday, 27 Dec 2026",
   timeText:  "11:00 AM – 1:00 PM IST",
-  zoomShowFrom:     "2026-12-26T00:00:00+05:30", // 1 day before: Zoom button appears next to WhatsApp
-  whatsappHideFrom: "2026-12-27T07:00:00+05:30", // 4 hours before start: Zoom button only
-  start:            "2026-12-27T11:00:00+05:30", // LIVE NOW badge starts
-  zoomHideFrom:     "2026-12-27T14:00:00+05:30"  // webinar over: Zoom hidden, WhatsApp back
+  zoomFor:   "2026-12-27"                // the Sunday this Zoom link is for; on any other Sunday the Zoom button stays hidden
 };
 </script>
 <style>
@@ -124,10 +120,10 @@ var EVENT = {
   <div class="brand">The Warrior Mind</div>
 </main>
 
+<script src="/event-date.js?v=1"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  $('d-date').textContent = EVENT.dateText;
   $('d-time').textContent = EVENT.timeText;
 
   var btn = $('zoom-btn');
@@ -139,23 +135,23 @@ var EVENT = {
   $('creds').innerHTML = c.join('');
 
   /* What shows when (re-checked every 15s, so an open page updates by itself):
-       before zoomShowFrom            WhatsApp only
-       zoomShowFrom -> whatsappHideFrom   Zoom + WhatsApp
-       whatsappHideFrom -> zoomHideFrom   Zoom only
-       after zoomHideFrom             WhatsApp only */
-  var T = {}, st = $('status'), pillText = st.lastChild.textContent;
-  ['zoomShowFrom','whatsappHideFrom','zoomHideFrom','start'].forEach(function(k){ T[k] = Date.parse(EVENT[k]); });
+       until Friday                     WhatsApp only
+       Saturday 12 AM - Sunday 7 AM     Zoom + WhatsApp
+       Sunday 7 AM - 2 PM               Zoom only (LIVE NOW badge from 11 AM)
+       Sunday 2 PM                      date moves to the next Sunday, WhatsApp only */
+  var st = $('status'), pillText = st.lastChild.textContent;
   function refresh(){
-    var now = Date.now();
-    var zoom = !!EVENT.zoomLink && now >= T.zoomShowFrom && now < T.zoomHideFrom;
-    var wa = !!EVENT.whatsappLink && !(zoom && now >= T.whatsappHideFrom);
+    var now = Date.now(), ev = TWM_DATE.next(14);
+    $('d-date').textContent = ev.join;
+    var zoom = !!EVENT.zoomLink && EVENT.zoomFor === ev.iso && now >= ev.at(-24);
+    var wa = !!EVENT.whatsappLink && !(zoom && now >= ev.at(7));
     btn.style.display = zoom ? '' : 'none';
     $('wa-btn').style.display = wa ? '' : 'none';
     $('wa-btn').style.marginTop = zoom ? '' : '0';
     $('creds').style.display = zoom && c.length ? '' : 'none';
-    var live = now >= T.start && now < T.zoomHideFrom;
+    var live = zoom && now >= ev.at(11);
     st.classList.toggle('on', live);
-    st.lastChild.textContent = live ? 'Live Now — Join Karo' : now >= T.zoomHideFrom ? 'Session Khatam Ho Gaya' : pillText;
+    st.lastChild.textContent = live ? 'Live Now — Join Karo' : pillText;
   }
   refresh();
   setInterval(refresh, 15000);

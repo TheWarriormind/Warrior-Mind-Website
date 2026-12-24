@@ -254,7 +254,7 @@
           <div class="t-title">Mind Rewiring Masterclass</div>
           <div class="t-sub">The 3-Step Mind Rewiring System · with Naveen Saharan</div>
           <div class="t-grid">
-            <div><small>Date</small><b>Sun, 27 Dec 2026</b></div>
+            <div><small>Date</small><b data-date="ticket">Sun, 27 Dec 2026</b></div>
             <div><small>Time</small><b>11:00 AM – 1:00 PM</b><span>IST</span></div>
             <div><small>Platform</small><b>Zoom Live</b><span>Link on WhatsApp</span></div>
             <div><small>Duration</small><b>2 Hours</b></div>
@@ -279,7 +279,7 @@
           <h3>Save it in your calendar</h3>
           <p>Get a reminder on your phone 30 minutes before we go live.</p>
           <div class="cal">
-            <a class="btn-sm" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mind%20Rewiring%20Masterclass%20%E2%80%94%20Naveen%20Saharan&amp;dates=20261227T053000Z%2F20261227T073000Z&amp;details=Live%20masterclass%20with%20Naveen%20Saharan.%20The%20Zoom%20link%20will%20be%20shared%20in%20the%20WhatsApp%20community.&amp;location=Zoom%20Live">📅 Google Calendar</a>
+            <a class="btn-sm" id="gcal-btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mind%20Rewiring%20Masterclass%20%E2%80%94%20Naveen%20Saharan&amp;dates=20261227T053000Z%2F20261227T073000Z&amp;details=Live%20masterclass%20with%20Naveen%20Saharan.%20The%20Zoom%20link%20will%20be%20shared%20in%20the%20WhatsApp%20community.&amp;location=Zoom%20Live">📅 Google Calendar</a>
             <a class="btn-sm" href="#" id="ics-btn" download="mind-rewiring-masterclass.ics">🍎 Apple / Outlook</a>
           </div>
         </div>
@@ -356,6 +356,7 @@
   </a>
 </div>
 
+<script src="/event-date.js?v=1"></script>
 <script>
 (function(){
   'use strict';
@@ -390,10 +391,25 @@
   /* Progress bar: 2 of 3 steps done. */
   setTimeout(function(){ document.getElementById('bar').style.width = '67%'; }, 50);
 
-  /* Apple / Outlook calendar file: 27 Dec 2026, 11:00 AM – 1:00 PM IST, 30-min reminder. */
+  /* Masterclass date: the Sunday this person booked. It is remembered per payment, so
+     reopening this page after the 10 AM Sunday changeover still shows their own date. */
+  var ymd = '20261227';
+  if(window.TWM_DATE){
+    var key = 'twm_date_' + p, saved = null, ev;
+    try { if(p) saved = localStorage.getItem(key); } catch(e){}
+    ev = (saved && TWM_DATE.from(saved)) || TWM_DATE.next(10);
+    try { if(p) localStorage.setItem(key, ev.iso); } catch(e){}
+    TWM_DATE.fill(ev);
+    ymd = ev.compact;
+    var g = document.getElementById('gcal-btn'), w = document.getElementById('share-btn');
+    g.href = g.href.replace(/20261227/g, ymd);
+    w.href = w.href.replace('Sunday%2C%2027%20Dec', encodeURIComponent(ev.share));
+  }
+
+  /* Apple / Outlook calendar file: 11:00 AM – 1:00 PM IST, 30-min reminder. */
   var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Warrior Mind//Masterclass//EN','BEGIN:VEVENT',
-    'UID:mind-rewiring-masterclass-20261227@thewarriormind.in','DTSTAMP:20261101T000000Z',
-    'DTSTART:20261227T053000Z','DTEND:20261227T073000Z',
+    'UID:mind-rewiring-masterclass-' + ymd + '@thewarriormind.in','DTSTAMP:20261101T000000Z',
+    'DTSTART:' + ymd + 'T053000Z','DTEND:' + ymd + 'T073000Z',
     'SUMMARY:Mind Rewiring Masterclass — Naveen Saharan',
     'DESCRIPTION:Live masterclass with Naveen Saharan. The Zoom link will be shared in the WhatsApp community.',
     'LOCATION:Zoom Live','BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Masterclass starts in 30 minutes',
