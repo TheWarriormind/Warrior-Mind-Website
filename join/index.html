@@ -16,7 +16,6 @@ var EVENT = {
   zoomLink:  "https://us06web.zoom.us/webinar/register/WN_BbWiultDTFGF27jw9ONtfA",                         // e.g. "https://us06web.zoom.us/j/1234567890?pwd=abc"
   meetingId: "",                         // e.g. "123 456 7890"  (blank = hidden)
   passcode:  "",                         // e.g. "warrior"       (blank = hidden)
-  whatsappLink: "https://chat.whatsapp.com/BEivsCieUX33hRLzVav8cW",
   timeText:  "11:00 AM – 1:00 PM IST",
   zoomFor:   "2026-12-27"                // the Sunday this Zoom link is for; on any other Sunday the Zoom button stays hidden
 };
@@ -120,14 +119,13 @@ var EVENT = {
   <div class="brand">The Warrior Mind</div>
 </main>
 
-<script src="/event-date.js?v=1"></script>
+<script src="/event-date.js?v=2"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   $('d-time').textContent = EVENT.timeText;
 
   var btn = $('zoom-btn');
-  if (EVENT.whatsappLink) $('wa-btn').href = EVENT.whatsappLink;
   if (EVENT.zoomLink) btn.href = EVENT.zoomLink;
   var c = [];
   if (EVENT.meetingId) c.push('Meeting ID: <b>' + EVENT.meetingId + '</b>');
@@ -143,8 +141,9 @@ var EVENT = {
   function refresh(){
     var now = Date.now(), ev = TWM_DATE.next(14);
     $('d-date').textContent = ev.join;
+    $('wa-btn').href = TWM_DATE.whatsapp(ev);   // links are listed in /event-date.js
     var zoom = !!EVENT.zoomLink && EVENT.zoomFor === ev.iso && now >= ev.at(-24);
-    var wa = !!EVENT.whatsappLink && !(zoom && now >= ev.at(7));
+    var wa = !(zoom && now >= ev.at(7));
     btn.style.display = zoom ? '' : 'none';
     $('wa-btn').style.display = wa ? '' : 'none';
     $('wa-btn').style.marginTop = zoom ? '' : '0';

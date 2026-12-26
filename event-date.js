@@ -4,6 +4,13 @@
   'use strict';
   var SKIP_SUNDAYS = [];
 
+  /* WhatsApp group per masterclass Sunday (thank-you + join pages). A link is used from its
+     Sunday onwards until a later one is listed, so a new group = one new line here. */
+  var WHATSAPP = {
+    '2026-12-27': 'https://chat.whatsapp.com/BEivsCieUX33hRLzVav8cW',
+    '2027-01-03': 'https://chat.whatsapp.com/CYOGZSKMsUEBJ7nAlXQL0X'
+  };
+
   var IST = 5.5 * 36e5, DAY = 864e5;
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   function two(n){ return (n < 10 ? '0' : '') + n; }
@@ -34,6 +41,12 @@
       return e;
     },
     from: function(iso){ var t = Date.parse(iso + 'T00:00:00Z'); return isNaN(t) ? null : make(t); },
+    /* WhatsApp group link for that Sunday's batch. */
+    whatsapp: function(e){
+      var days = Object.keys(WHATSAPP).sort(), link = WHATSAPP[days[0]];
+      days.forEach(function(d){ if (d <= e.iso) link = WHATSAPP[d]; });
+      return link;
+    },
     /* Fill every <span data-date="full|short|ticket"> on the page. */
     fill: function(e){
       document.querySelectorAll('[data-date]').forEach(function(el){

@@ -356,7 +356,7 @@
   </a>
 </div>
 
-<script src="/event-date.js?v=1"></script>
+<script src="/event-date.js?v=2"></script>
 <script>
 (function(){
   'use strict';
@@ -401,6 +401,7 @@
     try { if(p) localStorage.setItem(key, ev.iso); } catch(e){}
     TWM_DATE.fill(ev);
     ymd = ev.compact;
+    document.querySelectorAll('a[href^="https://chat.whatsapp.com/"]').forEach(function(el){ el.href = TWM_DATE.whatsapp(ev); });
     var g = document.getElementById('gcal-btn'), w = document.getElementById('share-btn');
     g.href = g.href.replace(/20261227/g, ymd);
     w.href = w.href.replace('Sunday%2C%2027%20Dec', encodeURIComponent(ev.share));
